@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vorsorgen für Krisen und Katastrophen – Ratgeber | LAXNORTHEAST · WLNET-OE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --co-primary-orange: #E65100; --co-primary-hover: #BF4300;
+    --co-brand-navy: #1A365D; --co-brand-blue: #006699;
+    --co-bg-main: #FFFFFF; --co-bg-soft: #F8FAFC;
+    --co-text-main: #1E293B; --co-text-muted: #64748B;
+    --co-border: #CBD5E1;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --line-height-base: 1.6;
+    --radius-sm: 4px; --radius-md: 8px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+    --transition-fast: 0.2s ease-in-out;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--font-sans);
+    background: var(--co-bg-main);
+    color: var(--co-text-main);
+    line-height: var(--line-height-base);
+    -webkit-font-smoothing: antialiased;
+    padding: 16px;
+}
+.container { max-width: 900px; margin: 0 auto; }
+#progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--co-primary-orange); width: 0%; z-index: 1000; transition: width 0.1s; }
+
+header {
+    background: var(--co-brand-navy);
+    color: var(--co-bg-main);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    padding: 18px 24px 16px;
+    border-bottom: 4px solid var(--co-primary-orange);
+}
+.header-badge {
+    display: inline-block;
+    background: var(--co-primary-orange);
+    color: var(--co-bg-main);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+header h1 { font-size: 1.45rem; font-weight: 700; margin-bottom: 3px; color: #FFFFFF; }
+header .subtitle { font-size: 0.82rem; opacity: 0.85; color: #E2E8F0; }
+
+.top-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.top-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.top-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+.top-nav-btn.active {
+    background: var(--co-primary-orange);
+    border-color: var(--co-primary-orange);
+    color: #FFFFFF;
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+select.top-nav-btn {
+    width: auto;
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 26px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23ffffff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: calc(100% - 8px) center;
+}
+
+select.top-nav-btn option {
+    background: var(--co-brand-navy);
+    color: #FFFFFF;
+    padding: 8px;
+}
+
+.nav-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--co-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+    margin: 16px 0;
+    box-shadow: var(--shadow-sm);
+}
+.nav-pill {
+    text-decoration: none;
+    color: var(--co-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    transition: all var(--transition-fast);
+}
+.nav-pill:hover {
+    color: var(--co-brand-navy);
+    background: var(--co-bg-soft);
+    border-color: var(--co-border);
+}
+.nav-pill.active {
+    color: #FFFFFF;
+    background: var(--co-brand-navy);
+    border-color: var(--co-brand-navy);
+    box-shadow: var(--shadow-sm);
+}
+
+.guide-section {
+    background: var(--co-bg-soft);
+    border: 1px solid var(--co-border);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+    scroll-margin-top: 75px;
+}
+.guide-section h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--co-brand-navy);
+    letter-spacing: 0.02em;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--co-border);
+}
+.guide-section h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: var(--co-primary-orange);
+    border-radius: 2px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+.guide-section h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--co-brand-navy);
+    margin: 16px 0 8px;
+}
+.guide-section p { margin-bottom: 0.9rem; font-size: 0.92rem; }
+.guide-section ul { margin: 0 0 0.9rem 22px; font-size: 0.92rem; }
+.guide-section li { margin-bottom: 0.45rem; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.info-card {
+    background: #FFFFFF;
+    border: 1px solid var(--co-border);
+    border-top: 3px solid var(--co-brand-navy);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+}
+.info-card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--co-brand-navy);
+    margin-bottom: 8px;
+}
+.info-card-badge {
+    background: var(--co-brand-navy);
+    color: #FFFFFF;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.callout {
+    background: #FFFFFF;
+    border: 1px solid var(--co-border);
+    border-left: 4px solid var(--co-primary-orange);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-sm);
+}
+.callout-blue {
+    border-left-color: var(--co-brand-navy);
+}
+
+.steps-list { margin: 14px 0; }
+.step-item { display: flex; gap: 14px; margin-bottom: 12px; }
+.step-num {
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--co-brand-navy);
+    color: #FFFFFF;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+.step-content .step-title { font-weight: 700; color: var(--co-brand-navy); font-size: 0.92rem; }
+.step-content .step-desc { font-size: 0.88rem; color: var(--co-text-muted); }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.88rem;
+    background: #FFFFFF;
+    border: 1px solid var(--co-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+th {
+    background: var(--co-brand-navy);
+    color: #FFFFFF;
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--co-border);
+    vertical-align: top;
+}
+tr:nth-child(even) td { background: var(--co-bg-soft); }
+tr:last-child td { border-bottom: none; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+.btn-primary { background: var(--co-primary-orange); color: #FFFFFF; }
+.btn-primary:hover { background: var(--co-primary-hover); }
+.btn-secondary { background: transparent; color: var(--co-brand-navy); border: 2px solid var(--co-brand-navy); box-shadow: none; }
+.btn-secondary:hover { background: rgba(26, 54, 93, 0.05); }
+
+.cta-box {
+    background: var(--co-brand-navy);
+    color: #FFFFFF;
+    border-radius: var(--radius-md);
+    padding: 26px 24px;
+    text-align: center;
+    margin-top: 22px;
+    border-bottom: 4px solid var(--co-primary-orange);
+    box-shadow: var(--shadow-sm);
+}
+.cta-box h3 { color: #FFFFFF; font-size: 1.15rem; margin-bottom: 14px; }
+
+code {
+    background: #FFFFFF;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--co-border);
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--co-brand-navy);
+}
+
+footer { text-align: center; padding: 20px 12px 10px; font-size: 0.78rem; color: var(--co-text-muted); }
+footer .source { margin-top: 6px; font-size: 0.72rem; color: var(--co-text-muted); }
+
+@media print {
+    body {
+        background: #FFFFFF;
+        padding: 0;
+        color: #000000;
+    }
+    #progress-bar, .top-nav-bar, .nav-sticky, .cta-box, footer, .no-print {
+        display: none !important;
+    }
+    .container {
+        max-width: 100%;
+    }
+    header {
+        background: #1A365D !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    section, .guide-section {
+        border: 1px solid #CBD5E1;
+        break-inside: avoid;
+        box-shadow: none;
+    }
+}
+    </style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div class="container">
+<header>
+  <div class="header-badge">LAXNORTHEAST · WLNET-OE</div>
+  <h1 data-i18n="meta_title">Vorsorgen für Krisen und Katastrophen – Ratgeber</h1>
+  <div class="subtitle" data-i18n="meta_subtitle">Selbstschutz und Notfallvorsorge – kompakt erklärt</div>
+  <div class="top-nav-bar">
+    <select id="lang-select" class="top-nav-btn" onchange="changeLanguage(this.value)">
+      <option value="de">🌐 Deutsch</option>
+      <option value="en">🌐 English</option>
+      <option value="es">🌐 Español</option>
+      <option value="no">🌐 Norsk</option>
+    </select>
+    <a href="bbk-check-liste.html" class="top-nav-btn no-print" data-i18n="nav_checklist">☑️ Checkliste</a>
+    <button class="top-nav-btn no-print" type="button" onclick="triggerPrint()" data-i18n="nav_print">🖨️ Drucken</button>
+  </div>
+</header>
+<nav class="nav-sticky no-print" id="navbar"><a href="#intro" class="nav-pill" data-i18n="nav_intro">📌 Überblick</a><a href="#rule10" class="nav-pill" data-i18n="nav_rule10">1️⃣ 10-Tage-Regel</a><a href="#interrupted" class="nav-pill" data-i18n="nav_interrupted">2️⃣ Alltag unterbrochen</a><a href="#food" class="nav-pill" data-i18n="nav_food">3️⃣ Essen &amp; Trinken</a><a href="#warnings" class="nav-pill" data-i18n="nav_warnings">4️⃣ Warnungen</a><a href="#trust" class="nav-pill" data-i18n="nav_trust">5️⃣ Vertrauen</a><a href="#psyche" class="nav-pill" data-i18n="nav_psyche">6️⃣ Ängste &amp; Kinder</a><a href="#medical" class="nav-pill" data-i18n="nav_medical">7️⃣ Medizin</a><a href="#powerless" class="nav-pill" data-i18n="nav_powerless">8️⃣ Ohne Strom</a><a href="#fire" class="nav-pill" data-i18n="nav_fire">9️⃣ Brandfall</a><a href="#documents" class="nav-pill" data-i18n="nav_documents">🔟 Dokumente &amp; Gepäck</a><a href="#shelter" class="nav-pill" data-i18n="nav_shelter">1️⃣1️⃣ Schutz suchen</a><a href="#numbers" class="nav-pill" data-i18n="nav_numbers">📞 Nummern</a></nav>
+<div class="guide-body">
+<section id="intro" class="guide-section"><h2 data-i18n="h_intro">Warum sich Vorbereitung lohnt</h2><p data-i18n="intro_0_p">Auch in Deutschland und unseren Nachbarländern können Krisen den gewohnten Alltag unterbrechen: extreme Wetterereignisse, Strom- und Wasserausfälle, Cyberangriffe oder Sabotage. Wer vorbereitet ist, bleibt ruhiger, kann sich und andere versorgen, bis Hilfe eintrifft – und entlastet die Einsatzkräfte.</p><ul><li data-i18n="intro_1_b0">Sie wissen, was zu tun ist, und können dadurch ruhiger bleiben.</li><li data-i18n="intro_1_b1">Sie können sich und andere versorgen, bis Hilfe eintrifft.</li><li data-i18n="intro_1_b2">Sie entlasten Rettungskräfte – sie können dann Menschen helfen, die sich nicht selbst helfen können.</li></ul></section><section id="rule10" class="guide-section"><h2 data-i18n="h_rule10">Die Grundregel: rund 10 Tage Selbstversorgung</h2><p data-i18n="rule10_0_p">Jeder Haushalt sollte sich im Idealfall rund 10 Tage lang selbst versorgen können: Wasser, Essen, Medikamente, Wärme und Hygiene. Auch ein Vorrat für mindestens 3 Tage hilft bereits sehr – jede Vorbereitung zählt. Bauen Sie Ihren Vorrat Schritt für Schritt auf.</p><div class="callout" data-i18n="rule10_1_co"><strong>Jede Vorbereitung ist wertvoll.</strong> Beginnen Sie mit drei Tagen und erweitern Sie Ihren Vorrat nach und nach.</div></section><section id="interrupted" class="guide-section"><h2 data-i18n="h_interrupted">Wenn der Alltag unterbrochen wird</h2><p data-i18n="interrupted_0_p">Ein Unfall, Extremwetter oder Sabotage können die Netze für Strom, Wasser, Gas und Mobilfunk beschädigen. Cyberangriffe können IT-Systeme lahmlegen, die wir im Alltag brauchen – in Krankenhäusern, Versorgungswerken oder Supermärkten. Es kann dauern, bis alle Betroffenen Hilfe erhalten.</p><ul><li data-i18n="interrupted_1_b0"><strong>Licht &amp; Wärme:</strong> Lampen, Kühlschrank, Herd und Heizung fallen aus.</li><li data-i18n="interrupted_1_b1"><strong>Wasser:</strong> Ohne Strom arbeiten die Wasserwerke nicht – es kommt kein Leitungswasser.</li><li data-i18n="interrupted_1_b2"><strong>Kommunikation:</strong> Mobilfunknetz und Internet können ausfallen.</li><li data-i18n="interrupted_1_b3"><strong>Zahlungsverkehr:</strong> Elektronisches Bezahlen und Abhebungen am Geldautomaten funktionieren nicht mehr.</li><li data-i18n="interrupted_1_b4"><strong>Medizin &amp; Versorgung:</strong> Krankenhäuser arbeiten eingeschränkt, Bestellungen und Lieferungen verzögern sich.</li></ul></section><section id="food" class="guide-section"><h2 data-i18n="h_food">Essen und Trinken bevorraten</h2><p data-i18n="food_0_p">Ein Vorrat hilft bei plötzlichem Stromausfall, extremen Wetterlagen, Erkrankung oder leeren Supermarktregalen. So stellen Sie einen sinnvollen Vorrat zusammen:</p><ul><li data-i18n="food_1_b0"><strong>Haltbar:</strong> Lebensmittel, die nicht gekühlt werden müssen.</li><li data-i18n="food_1_b1"><strong>Fertig:</strong> Lebensmittel, die ohne Kochen essbar sind – auch wenn der Herd ausfällt.</li><li data-i18n="food_1_b2"><strong>Kurze Kochzeit:</strong> Produkte, die mit wenig Energie zubereitet werden können.</li><li data-i18n="food_1_b3"><strong>Passend:</strong> Auf Allergien, Essgewohnheiten, Kinder und Haustiere abgestimmt.</li><li data-i18n="food_1_b4"><strong>Wasser:</strong> Idealerweise 2 Liter pro Person und Tag – davon 0,5 Liter zum Kochen. Auch an Haustiere denken!</li></ul></section><section id="warnings" class="guide-section"><h2 data-i18n="h_warnings">Warnungen empfangen und verstehen</h2><p data-i18n="warnings_0_p">Die Behörden warnen über verschiedene Kanäle vor Gefahren. Die meisten Informationen erreichen Sie über Warn-Apps und Radio; in besonderen Gefahrenlagen warnen zusätzlich Sirenen, Lautsprecherwagen und Handys.</p><div class="grid-2"><div class="info-card"><div class="info-card-title"><span data-i18n="warnings_1_c0_t">🚨 Sirenenwarnung</span><span class="info-card-badge" data-i18n="warnings_1_c0_b">1 Min. Heulton</span></div><p style="font-size:0.86rem;margin-bottom:0;" data-i18n="warnings_1_c0_d">Ein auf- und abschwellender Heulton bedeutet: Gefahr – informieren Sie sich!</p></div><div class="info-card"><div class="info-card-title"><span data-i18n="warnings_1_c1_t">✅ Sirenenentwarnung</span><span class="info-card-badge" data-i18n="warnings_1_c1_b">1 Min. Dauerton</span></div><p style="font-size:0.86rem;margin-bottom:0;" data-i18n="warnings_1_c1_d">Ein Dauerton (durchgehender Ton) bedeutet: Die Gefahr ist vorüber.</p></div><div class="info-card"><div class="info-card-title"><span data-i18n="warnings_1_c2_t">📱 Handy-Warnung</span><span class="info-card-badge" data-i18n="warnings_1_c2_b">Cell Broadcast</span></div><p style="font-size:0.86rem;margin-bottom:0;" data-i18n="warnings_1_c2_d">Handy-Warnungen erreichen Sie auch ohne installierte App (Cell Broadcast).</p></div></div><ul><li data-i18n="warnings_2_b0">Laden Sie eine Warn-App herunter, zum Beispiel die Warn-App NINA – oder die Warn-App Ihres Landes.</li><li data-i18n="warnings_2_b1">Geben Sie amtliche Warnungen an Nachbarschaft, Freundeskreis und Familie weiter.</li><li data-i18n="warnings_2_b2">Halten Sie Ihr Handy einsatzbereit, auch nachts.</li><li data-i18n="warnings_2_b3">Nehmen Sie amtliche Warnungen ernst – sie enthalten wichtige Schutzmaßnahmen.</li><li data-i18n="warnings_2_b4"><strong>Wichtig:</strong> Bei Strom- oder Mobilfunkausfall funktionieren viele Warnkanäle nicht – ein batteriebetriebenes oder Kurbelradio ist dann unverzichtbar.</li></ul></section><section id="trust" class="guide-section"><h2 data-i18n="h_trust">Vertrauenswürdige Informationen erkennen</h2><p data-i18n="trust_0_p">In Krisen gibt es widersprüchliche Meldungen, Gerüchte und bewusste Desinformation. Besonders emotionalisierende oder dramatische Nachrichten werden häufig geteilt. Prüfen Sie Informationen, bevor Sie sie weiterleiten:</p><div class="steps-list"><div class="step-item"><div class="step-num">1</div><div class="step-content"><div class="step-title" data-i18n="trust_1_s0_t">Quelle prüfen</div><div class="step-desc" data-i18n="trust_1_s0_d">Wer ist Absender? Steht ein Klarname und ein vollständiges Impressum auf der Webseite?</div></div></div><div class="step-item"><div class="step-num">2</div><div class="step-content"><div class="step-title" data-i18n="trust_1_s1_t">Fakten prüfen</div><div class="step-desc" data-i18n="trust_1_s1_d">Werden Quellen und Belege genannt? Basieren die Aussagen auf Fakten?</div></div></div><div class="step-item"><div class="step-num">3</div><div class="step-content"><div class="step-title" data-i18n="trust_1_s2_t">Abgleichen</div><div class="step-desc" data-i18n="trust_1_s2_d">Berichten auch andere vertrauenswürdige Quellen Ähnliches?</div></div></div></div><div class="callout" data-i18n="trust_2_co">Wenn Sie eine dieser Fragen mit „Nein“ beantworten: <strong>teilen Sie die Information nicht weiter</strong> – es könnte sich um Desinformation handeln.</div></section><section id="psyche" class="guide-section"><h2 data-i18n="h_psyche">Mit Ängsten umgehen – mit Kindern über Krisen sprechen</h2><p data-i18n="psyche_0_p">Sich in Gefahrensituationen hilflos zu fühlen, ist normal. Vorbereitet zu sein und zu wissen, was man tun kann, reduziert Ängste. Das kann guttun:</p><ul><li data-i18n="psyche_1_b0">Kontakt zu anderen halten und sich austauschen.</li><li data-i18n="psyche_1_b1">Tägliche Routinen beibehalten, einen Plan für den Tag machen.</li><li data-i18n="psyche_1_b2">Sich bewegen, Sport machen, Zeit für Rückzug und Pausen nehmen.</li><li data-i18n="psyche_1_b3">Ausreichend schlafen, genug trinken und regelmäßig essen.</li><li data-i18n="psyche_1_b4">Nur so viele Nachrichten konsumieren wie nötig – feste Medienzeiten können helfen.</li></ul><p data-i18n="psyche_2_p"><strong>Kinder:</strong> Kinder nehmen Nachrichten über Medien, Schule oder Gespräche von Erwachsenen wahr. Nehmen Sie ihre Sorgen ernst, antworten Sie offen und ehrlich und altersgerecht. Vermitteln Sie Sicherheit: „Wir passen auf dich auf.“, „Wir sind für dich da.“, „Wir sind gut vorbereitet.“</p></section><section id="medical" class="guide-section"><h2 data-i18n="h_medical">Medizinische Vorsorge</h2><p data-i18n="medical_0_p">In einer Krise können Rettungsdienst, Krankenhäuser und Apotheken vorübergehend eingeschränkt sein. Eine Hausapotheke hilft, kleine Notfälle selbst zu bewältigen.</p><ul><li data-i18n="medical_1_b0"><strong>Persönliche Medikamente:</strong> Vorrat für mindestens 10 Tage; Haltbarkeit und Lagerung beachten.</li><li data-i18n="medical_1_b1"><strong>Wundversorgung:</strong> Pflaster, Mullbinden, Verbandtuch für Brandwunden, Einmalhandschuhe.</li><li data-i18n="medical_1_b2"><strong>Basisausstattung:</strong> Schmerzmittel, Fieberthermometer, Mittel gegen Durchfall und Erkältung, Wund- und Hautdesinfektion, Pinzette, Schere, Heilsalbe.</li><li data-i18n="medical_1_b3"><strong>Erste Hilfe:</strong> Frischen Sie Ihre Kenntnisse auf. Herzdruckmassage kann bei einem Herzkreislaufstillstand Leben retten.</li></ul></section><section id="powerless" class="guide-section"><h2 data-i18n="h_powerless">Kochen und heizen ohne Strom</h2><p data-i18n="powerless_0_p">Bei einem Stromausfall funktioniert der Elektroherd nicht mehr – ein Gasherd oft schon. Diese Alternativen gibt es:</p><div class="grid-2"><div class="info-card"><div class="info-card-title"><span data-i18n="powerless_1_c0_t">🏠 In Innenräumen</span><span class="info-card-badge" data-i18n="powerless_1_c0_b">Zugelassen für drinnen</span></div><p style="font-size:0.86rem;margin-bottom:0;" data-i18n="powerless_1_c0_d">Stövchen mit Teelicht zum Aufwärmen, Fondue-Set mit Brennpaste, für Innenräume zugelassene Gaskocher.</p></div><div class="info-card"><div class="info-card-title"><span data-i18n="powerless_1_c1_t">⛺ Draußen</span><span class="info-card-badge" data-i18n="powerless_1_c1_b">Nur im Freien</span></div><p style="font-size:0.86rem;margin-bottom:0;" data-i18n="powerless_1_c1_d">Camping-Kocher mit Gaskartusche, Gas- oder Holzkohlegrill.</p></div></div><div class="callout" data-i18n="powerless_2_co"><strong>Gefahr Kohlenmonoxid:</strong> Nutzen Sie in Innenräumen nur Geräte, die dafür zugelassen sind. Bei zu wenig Sauerstoff kann Kohlenmonoxid entstehen – eine Vergiftung ist lebensgefährlich. Installieren Sie geprüfte Kohlenmonoxid-Melder. Geöffnete Fenster und Türen nach draußen sowie regelmäßiges Stoßlüften verringern die Gefahr.</div><ul><li data-i18n="powerless_3_b0"><strong>Heizung:</strong> Für Innenräume zugelassene Gasheizer, Ethanolkamine oder Petroleumöfen funktionieren auch ohne Strom.</li><li data-i18n="powerless_3_b1">Warme Kleidung, Decken und Schlafsäcke überbrücken den Ausfall.</li><li data-i18n="powerless_3_b2">Fenster und Türen geschlossen halten, um Auskühlen zu vermeiden – aber regelmäßig stoßlüften!</li></ul></section><section id="fire" class="guide-section"><h2 data-i18n="h_fire">Richtig handeln, wenn es brennt</h2><div class="steps-list"><div class="step-item"><div class="step-num">1</div><div class="step-content"><div class="step-title" data-i18n="fire_0_s0_t">1. Löschen mit Bedacht</div><div class="step-desc" data-i18n="fire_0_s0_d">Löschen Sie den Brand nur, wenn Sie sich dabei nicht selbst in Gefahr bringen.</div></div></div><div class="step-item"><div class="step-num">2</div><div class="step-content"><div class="step-title" data-i18n="fire_0_s1_t">2. Raum verlassen</div><div class="step-desc" data-i18n="fire_0_s1_d">Verlassen Sie sofort den Raum und schließen Sie Türen und Fenster – dem Feuer wird der Sauerstoff entzogen.</div></div></div><div class="step-item"><div class="step-num">3</div><div class="step-content"><div class="step-title" data-i18n="fire_0_s2_t">3. Warnen und helfen</div><div class="step-desc" data-i18n="fire_0_s2_d">Warnen Sie Personen im Haushalt und helfen Sie ihnen beim Verlassen.</div></div></div><div class="step-item"><div class="step-num">4</div><div class="step-content"><div class="step-title" data-i18n="fire_0_s3_t">4. Gebäude verlassen</div><div class="step-desc" data-i18n="fire_0_s3_d">Flüchten Sie niemals durch verrauchte Räume – schon wenige Atemzüge Brandrauch sind lebensgefährlich.</div></div></div><div class="step-item"><div class="step-num">5</div><div class="step-content"><div class="step-title" data-i18n="fire_0_s4_t">5. Notruf 112</div><div class="step-desc" data-i18n="fire_0_s4_d">Rufen Sie die Feuerwehr unter 112.</div></div></div><div class="step-item"><div class="step-num">6</div><div class="step-content"><div class="step-title" data-i18n="fire_0_s5_t">6. Nachbarschaft warnen</div><div class="step-desc" data-i18n="fire_0_s5_d">Warnen Sie Ihre Nachbarschaft. Bringen Sie sich niemals selbst in Gefahr!</div></div></div></div><ul><li data-i18n="fire_1_b0">Rauchwarnmelder sind in allen Räumen wichtig – außer in Bad und Küche.</li><li data-i18n="fire_1_b1">Mit Feuerlöschern lassen sich kleine Brände löschen.</li><li data-i18n="fire_1_b2"><strong>Wichtig:</strong> Brennendes Fett, Wachs oder flüssige Brennstoffe niemals mit Wasser löschen – nur mit Feuerlöschern oder Löschspray der Brandklasse F.</li></ul></section><section id="documents" class="guide-section"><h2 data-i18n="h_documents">Dokumente sichern – Notgepäck packen</h2><p data-i18n="documents_0_p">Wenn Sie das Haus plötzlich verlassen müssen, sollten wichtige Dokumente griffbereit und geschützt sein: in einem feuerfesten oder wasserdichten Behälter. Legen Sie zusätzlich digitale Kopien an und sichern Sie sie in der Cloud oder auf einem USB-Stick.</p><ul><li data-i18n="documents_1_b0">Identität: Geburtsurkunde, Personalausweis.</li><li data-i18n="documents_1_b1">Besitz &amp; Rechte: Grundbucheinträge, Kaufverträge, Versicherungen, Vollmachten.</li><li data-i18n="documents_1_b2">Finanzen &amp; Gesundheit: Impfausweis, medizinische Befunde, Passwortlisten.</li><li data-i18n="documents_1_b3">Sicherheitskopie: digitale Kopien aller wichtigen Dokumente.</li></ul><p data-i18n="documents_2_p"><strong>Notgepäck:</strong> Packen Sie eine Tasche für den Fall, dass Sie das Haus verlassen müssen: warme Kleidung, feste Schuhe, Wechselkleidung, Erste-Hilfe-Material, persönliche Medikamente, geladene Powerbank, Hygieneartikel, haltbare Lebensmittel und Trinkflasche, Bargeld, wichtige Dokumente, Taschenlampe, Radio (Batterie/Kurbel), Schlafsack oder Decke. Die komplette Liste finden Sie in der Checkliste.</p></section><section id="shelter" class="guide-section"><h2 data-i18n="h_shelter">Schutz suchen – worauf es ankommt</h2><ul><li data-i18n="shelter_0_b0"><strong>Gase/Dämpfe draußen:</strong> Gehen Sie ins Gebäude, in möglichst obere Stockwerke, und schließen Sie Fenster und Türen. Die meisten Gase sind schwerer als Luft.</li><li data-i18n="shelter_0_b1"><strong>Gase/Dämpfe im Gebäude:</strong> Verlassen Sie das Gebäude und suchen Sie Schutz im Freien.</li><li data-i18n="shelter_0_b2"><strong>Radioaktivität/Explosionen:</strong> So tief wie möglich: innenliegende Räume, Keller, Tiefgaragen, U-Bahn-Stationen – weg von Fenstern und Glasflächen.</li><li data-i18n="shelter_0_b3"><strong>Hochwasser/Starkregen:</strong> Höher gelegene Bereiche und Stockwerke. Betreten Sie niemals den Keller oder Tiefgaragen!</li><li data-i18n="shelter_0_b4"><strong>Auto:</strong> Bei Gasen im Freien ohne Gebäude in Reichweite: im Auto Schutz suchen, Belüftung und Klimaanlage aus.</li></ul><div class="callout" data-i18n="shelter_1_co"><strong>Die „2-Wände-Regel“ bei Explosionen:</strong> Achten Sie darauf, dass zwei Wände zwischen Ihnen und dem Außenbereich liegen. Die zweite Wand schützt vor Splittern und Trümmern, wenn die Außenwand beschädigt wird. Meiden Sie das Dachgeschoss und halten Sie Abstand zu Fenstern, Türen und Eingängen.</div></section><section id="numbers" class="guide-section"><h2 data-i18n="num_h">Wichtige Rufnummern</h2><table><thead><tr><th data-i18n="num_col1" style="width:120px">Nummer</th><th data-i18n="num_col2">Zweck</th></tr></thead><tbody><tr><td data-i18n="num_0_v"><strong>112</strong></td><td data-i18n="num_0_p">Feuerwehr und Rettungsdienst</td></tr><tr><td data-i18n="num_1_v"><strong>110</strong></td><td data-i18n="num_1_p">Polizei</td></tr><tr><td data-i18n="num_2_v"><strong>115</strong></td><td data-i18n="num_2_p">Behördenrufnummer</td></tr><tr><td data-i18n="num_3_v"><strong>116117</strong></td><td data-i18n="num_3_p">Ärztlicher Bereitschaftsdienst</td></tr></tbody></table><div class="callout callout-blue" data-i18n="num_note">Die Notrufnummern können je nach Land abweichen. Ergänzen Sie hier die wichtigen Nummern für Ihre Region – z. B. Giftnotruf, Krankenhaus, Stadtwerke und Stadtverwaltung.</div></section>
+  <div class="cta-box">
+    <h3 data-i18n="cta">Bereit, Ihren Haushalt zu prüfen?</h3>
+    <a href="bbk-check-liste.html" class="btn btn-primary" data-i18n="btn_checklist">☑️ Checkliste starten</a>
+  </div>
+</div>
+<footer>
+  <p>LAXNORTHEAST · WLNET-OE &nbsp;|&nbsp; <strong data-i18n="ft_ver_lbl">Version:</strong> v3 &nbsp;|&nbsp; <strong data-i18n="ft_upd_lbl">Stand:</strong> 2026-12-01</p>
+  <p class="source" data-i18n="num_source">Quelle: Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK) – Broschüre „Vorsorgen für Krisen und Katastrophen“, 2. Auflage, Stand 11/2025, www.bbk.bund.de/vorsorge. Dieser Leitfaden ist eine gekürzte, redaktionell überarbeitete Zusammenfassung für Schulungs- und Übungszwecke und ersetzt nicht die Broschüre oder amtliche Anweisungen.</p>
+</footer>
+</div>
+<script>
+const I18N = {"de": {"nav_intro": "📌 Überblick", "h_intro": "Warum sich Vorbereitung lohnt", "intro_0_p": "Auch in Deutschland und unseren Nachbarländern können Krisen den gewohnten Alltag unterbrechen: extreme Wetterereignisse, Strom- und Wasserausfälle, Cyberangriffe oder Sabotage. Wer vorbereitet ist, bleibt ruhiger, kann sich und andere versorgen, bis Hilfe eintrifft – und entlastet die Einsatzkräfte.", "intro_1_b0": "Sie wissen, was zu tun ist, und können dadurch ruhiger bleiben.", "intro_1_b1": "Sie können sich und andere versorgen, bis Hilfe eintrifft.", "intro_1_b2": "Sie entlasten Rettungskräfte – sie können dann Menschen helfen, die sich nicht selbst helfen können.", "nav_rule10": "1️⃣ 10-Tage-Regel", "h_rule10": "Die Grundregel: rund 10 Tage Selbstversorgung", "rule10_0_p": "Jeder Haushalt sollte sich im Idealfall rund 10 Tage lang selbst versorgen können: Wasser, Essen, Medikamente, Wärme und Hygiene. Auch ein Vorrat für mindestens 3 Tage hilft bereits sehr – jede Vorbereitung zählt. Bauen Sie Ihren Vorrat Schritt für Schritt auf.", "rule10_1_co": "<strong>Jede Vorbereitung ist wertvoll.</strong> Beginnen Sie mit drei Tagen und erweitern Sie Ihren Vorrat nach und nach.", "nav_interrupted": "2️⃣ Alltag unterbrochen", "h_interrupted": "Wenn der Alltag unterbrochen wird", "interrupted_0_p": "Ein Unfall, Extremwetter oder Sabotage können die Netze für Strom, Wasser, Gas und Mobilfunk beschädigen. Cyberangriffe können IT-Systeme lahmlegen, die wir im Alltag brauchen – in Krankenhäusern, Versorgungswerken oder Supermärkten. Es kann dauern, bis alle Betroffenen Hilfe erhalten.", "interrupted_1_b0": "<strong>Licht &amp; Wärme:</strong> Lampen, Kühlschrank, Herd und Heizung fallen aus.", "interrupted_1_b1": "<strong>Wasser:</strong> Ohne Strom arbeiten die Wasserwerke nicht – es kommt kein Leitungswasser.", "interrupted_1_b2": "<strong>Kommunikation:</strong> Mobilfunknetz und Internet können ausfallen.", "interrupted_1_b3": "<strong>Zahlungsverkehr:</strong> Elektronisches Bezahlen und Abhebungen am Geldautomaten funktionieren nicht mehr.", "interrupted_1_b4": "<strong>Medizin &amp; Versorgung:</strong> Krankenhäuser arbeiten eingeschränkt, Bestellungen und Lieferungen verzögern sich.", "nav_food": "3️⃣ Essen &amp; Trinken", "h_food": "Essen und Trinken bevorraten", "food_0_p": "Ein Vorrat hilft bei plötzlichem Stromausfall, extremen Wetterlagen, Erkrankung oder leeren Supermarktregalen. So stellen Sie einen sinnvollen Vorrat zusammen:", "food_1_b0": "<strong>Haltbar:</strong> Lebensmittel, die nicht gekühlt werden müssen.", "food_1_b1": "<strong>Fertig:</strong> Lebensmittel, die ohne Kochen essbar sind – auch wenn der Herd ausfällt.", "food_1_b2": "<strong>Kurze Kochzeit:</strong> Produkte, die mit wenig Energie zubereitet werden können.", "food_1_b3": "<strong>Passend:</strong> Auf Allergien, Essgewohnheiten, Kinder und Haustiere abgestimmt.", "food_1_b4": "<strong>Wasser:</strong> Idealerweise 2 Liter pro Person und Tag – davon 0,5 Liter zum Kochen. Auch an Haustiere denken!", "nav_warnings": "4️⃣ Warnungen", "h_warnings": "Warnungen empfangen und verstehen", "warnings_0_p": "Die Behörden warnen über verschiedene Kanäle vor Gefahren. Die meisten Informationen erreichen Sie über Warn-Apps und Radio; in besonderen Gefahrenlagen warnen zusätzlich Sirenen, Lautsprecherwagen und Handys.", "warnings_1_c0_t": "🚨 Sirenenwarnung", "warnings_1_c0_b": "1 Min. Heulton", "warnings_1_c0_d": "Ein auf- und abschwellender Heulton bedeutet: Gefahr – informieren Sie sich!", "warnings_1_c1_t": "✅ Sirenenentwarnung", "warnings_1_c1_b": "1 Min. Dauerton", "warnings_1_c1_d": "Ein Dauerton (durchgehender Ton) bedeutet: Die Gefahr ist vorüber.", "warnings_1_c2_t": "📱 Handy-Warnung", "warnings_1_c2_b": "Cell Broadcast", "warnings_1_c2_d": "Handy-Warnungen erreichen Sie auch ohne installierte App (Cell Broadcast).", "warnings_2_b0": "Laden Sie eine Warn-App herunter, zum Beispiel die Warn-App NINA – oder die Warn-App Ihres Landes.", "warnings_2_b1": "Geben Sie amtliche Warnungen an Nachbarschaft, Freundeskreis und Familie weiter.", "warnings_2_b2": "Halten Sie Ihr Handy einsatzbereit, auch nachts.", "warnings_2_b3": "Nehmen Sie amtliche Warnungen ernst – sie enthalten wichtige Schutzmaßnahmen.", "warnings_2_b4": "<strong>Wichtig:</strong> Bei Strom- oder Mobilfunkausfall funktionieren viele Warnkanäle nicht – ein batteriebetriebenes oder Kurbelradio ist dann unverzichtbar.", "nav_trust": "5️⃣ Vertrauen", "h_trust": "Vertrauenswürdige Informationen erkennen", "trust_0_p": "In Krisen gibt es widersprüchliche Meldungen, Gerüchte und bewusste Desinformation. Besonders emotionalisierende oder dramatische Nachrichten werden häufig geteilt. Prüfen Sie Informationen, bevor Sie sie weiterleiten:", "trust_1_s0_t": "Quelle prüfen", "trust_1_s0_d": "Wer ist Absender? Steht ein Klarname und ein vollständiges Impressum auf der Webseite?", "trust_1_s1_t": "Fakten prüfen", "trust_1_s1_d": "Werden Quellen und Belege genannt? Basieren die Aussagen auf Fakten?", "trust_1_s2_t": "Abgleichen", "trust_1_s2_d": "Berichten auch andere vertrauenswürdige Quellen Ähnliches?", "trust_2_co": "Wenn Sie eine dieser Fragen mit „Nein“ beantworten: <strong>teilen Sie die Information nicht weiter</strong> – es könnte sich um Desinformation handeln.", "nav_psyche": "6️⃣ Ängste &amp; Kinder", "h_psyche": "Mit Ängsten umgehen – mit Kindern über Krisen sprechen", "psyche_0_p": "Sich in Gefahrensituationen hilflos zu fühlen, ist normal. Vorbereitet zu sein und zu wissen, was man tun kann, reduziert Ängste. Das kann guttun:", "psyche_1_b0": "Kontakt zu anderen halten und sich austauschen.", "psyche_1_b1": "Tägliche Routinen beibehalten, einen Plan für den Tag machen.", "psyche_1_b2": "Sich bewegen, Sport machen, Zeit für Rückzug und Pausen nehmen.", "psyche_1_b3": "Ausreichend schlafen, genug trinken und regelmäßig essen.", "psyche_1_b4": "Nur so viele Nachrichten konsumieren wie nötig – feste Medienzeiten können helfen.", "psyche_2_p": "<strong>Kinder:</strong> Kinder nehmen Nachrichten über Medien, Schule oder Gespräche von Erwachsenen wahr. Nehmen Sie ihre Sorgen ernst, antworten Sie offen und ehrlich und altersgerecht. Vermitteln Sie Sicherheit: „Wir passen auf dich auf.“, „Wir sind für dich da.“, „Wir sind gut vorbereitet.“", "nav_medical": "7️⃣ Medizin", "h_medical": "Medizinische Vorsorge", "medical_0_p": "In einer Krise können Rettungsdienst, Krankenhäuser und Apotheken vorübergehend eingeschränkt sein. Eine Hausapotheke hilft, kleine Notfälle selbst zu bewältigen.", "medical_1_b0": "<strong>Persönliche Medikamente:</strong> Vorrat für mindestens 10 Tage; Haltbarkeit und Lagerung beachten.", "medical_1_b1": "<strong>Wundversorgung:</strong> Pflaster, Mullbinden, Verbandtuch für Brandwunden, Einmalhandschuhe.", "medical_1_b2": "<strong>Basisausstattung:</strong> Schmerzmittel, Fieberthermometer, Mittel gegen Durchfall und Erkältung, Wund- und Hautdesinfektion, Pinzette, Schere, Heilsalbe.", "medical_1_b3": "<strong>Erste Hilfe:</strong> Frischen Sie Ihre Kenntnisse auf. Herzdruckmassage kann bei einem Herzkreislaufstillstand Leben retten.", "nav_powerless": "8️⃣ Ohne Strom", "h_powerless": "Kochen und heizen ohne Strom", "powerless_0_p": "Bei einem Stromausfall funktioniert der Elektroherd nicht mehr – ein Gasherd oft schon. Diese Alternativen gibt es:", "powerless_1_c0_t": "🏠 In Innenräumen", "powerless_1_c0_b": "Zugelassen für drinnen", "powerless_1_c0_d": "Stövchen mit Teelicht zum Aufwärmen, Fondue-Set mit Brennpaste, für Innenräume zugelassene Gaskocher.", "powerless_1_c1_t": "⛺ Draußen", "powerless_1_c1_b": "Nur im Freien", "powerless_1_c1_d": "Camping-Kocher mit Gaskartusche, Gas- oder Holzkohlegrill.", "powerless_2_co": "<strong>Gefahr Kohlenmonoxid:</strong> Nutzen Sie in Innenräumen nur Geräte, die dafür zugelassen sind. Bei zu wenig Sauerstoff kann Kohlenmonoxid entstehen – eine Vergiftung ist lebensgefährlich. Installieren Sie geprüfte Kohlenmonoxid-Melder. Geöffnete Fenster und Türen nach draußen sowie regelmäßiges Stoßlüften verringern die Gefahr.", "powerless_3_b0": "<strong>Heizung:</strong> Für Innenräume zugelassene Gasheizer, Ethanolkamine oder Petroleumöfen funktionieren auch ohne Strom.", "powerless_3_b1": "Warme Kleidung, Decken und Schlafsäcke überbrücken den Ausfall.", "powerless_3_b2": "Fenster und Türen geschlossen halten, um Auskühlen zu vermeiden – aber regelmäßig stoßlüften!", "nav_fire": "9️⃣ Brandfall", "h_fire": "Richtig handeln, wenn es brennt", "fire_0_s0_t": "1. Löschen mit Bedacht", "fire_0_s0_d": "Löschen Sie den Brand nur, wenn Sie sich dabei nicht selbst in Gefahr bringen.", "fire_0_s1_t": "2. Raum verlassen", "fire_0_s1_d": "Verlassen Sie sofort den Raum und schließen Sie Türen und Fenster – dem Feuer wird der Sauerstoff entzogen.", "fire_0_s2_t": "3. Warnen und helfen", "fire_0_s2_d": "Warnen Sie Personen im Haushalt und helfen Sie ihnen beim Verlassen.", "fire_0_s3_t": "4. Gebäude verlassen", "fire_0_s3_d": "Flüchten Sie niemals durch verrauchte Räume – schon wenige Atemzüge Brandrauch sind lebensgefährlich.", "fire_0_s4_t": "5. Notruf 112", "fire_0_s4_d": "Rufen Sie die Feuerwehr unter 112.", "fire_0_s5_t": "6. Nachbarschaft warnen", "fire_0_s5_d": "Warnen Sie Ihre Nachbarschaft. Bringen Sie sich niemals selbst in Gefahr!", "fire_1_b0": "Rauchwarnmelder sind in allen Räumen wichtig – außer in Bad und Küche.", "fire_1_b1": "Mit Feuerlöschern lassen sich kleine Brände löschen.", "fire_1_b2": "<strong>Wichtig:</strong> Brennendes Fett, Wachs oder flüssige Brennstoffe niemals mit Wasser löschen – nur mit Feuerlöschern oder Löschspray der Brandklasse F.", "nav_documents": "🔟 Dokumente &amp; Gepäck", "h_documents": "Dokumente sichern – Notgepäck packen", "documents_0_p": "Wenn Sie das Haus plötzlich verlassen müssen, sollten wichtige Dokumente griffbereit und geschützt sein: in einem feuerfesten oder wasserdichten Behälter. Legen Sie zusätzlich digitale Kopien an und sichern Sie sie in der Cloud oder auf einem USB-Stick.", "documents_1_b0": "Identität: Geburtsurkunde, Personalausweis.", "documents_1_b1": "Besitz &amp; Rechte: Grundbucheinträge, Kaufverträge, Versicherungen, Vollmachten.", "documents_1_b2": "Finanzen &amp; Gesundheit: Impfausweis, medizinische Befunde, Passwortlisten.", "documents_1_b3": "Sicherheitskopie: digitale Kopien aller wichtigen Dokumente.", "documents_2_p": "<strong>Notgepäck:</strong> Packen Sie eine Tasche für den Fall, dass Sie das Haus verlassen müssen: warme Kleidung, feste Schuhe, Wechselkleidung, Erste-Hilfe-Material, persönliche Medikamente, geladene Powerbank, Hygieneartikel, haltbare Lebensmittel und Trinkflasche, Bargeld, wichtige Dokumente, Taschenlampe, Radio (Batterie/Kurbel), Schlafsack oder Decke. Die komplette Liste finden Sie in der Checkliste.", "nav_shelter": "1️⃣1️⃣ Schutz suchen", "h_shelter": "Schutz suchen – worauf es ankommt", "shelter_0_b0": "<strong>Gase/Dämpfe draußen:</strong> Gehen Sie ins Gebäude, in möglichst obere Stockwerke, und schließen Sie Fenster und Türen. Die meisten Gase sind schwerer als Luft.", "shelter_0_b1": "<strong>Gase/Dämpfe im Gebäude:</strong> Verlassen Sie das Gebäude und suchen Sie Schutz im Freien.", "shelter_0_b2": "<strong>Radioaktivität/Explosionen:</strong> So tief wie möglich: innenliegende Räume, Keller, Tiefgaragen, U-Bahn-Stationen – weg von Fenstern und Glasflächen.", "shelter_0_b3": "<strong>Hochwasser/Starkregen:</strong> Höher gelegene Bereiche und Stockwerke. Betreten Sie niemals den Keller oder Tiefgaragen!", "shelter_0_b4": "<strong>Auto:</strong> Bei Gasen im Freien ohne Gebäude in Reichweite: im Auto Schutz suchen, Belüftung und Klimaanlage aus.", "shelter_1_co": "<strong>Die „2-Wände-Regel“ bei Explosionen:</strong> Achten Sie darauf, dass zwei Wände zwischen Ihnen und dem Außenbereich liegen. Die zweite Wand schützt vor Splittern und Trümmern, wenn die Außenwand beschädigt wird. Meiden Sie das Dachgeschoss und halten Sie Abstand zu Fenstern, Türen und Eingängen.", "nav_numbers": "📞 Nummern", "num_h": "Wichtige Rufnummern", "num_col1": "Nummer", "num_col2": "Zweck", "num_note": "Die Notrufnummern können je nach Land abweichen. Ergänzen Sie hier die wichtigen Nummern für Ihre Region – z. B. Giftnotruf, Krankenhaus, Stadtwerke und Stadtverwaltung.", "num_source": "Quelle: Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK) – Broschüre „Vorsorgen für Krisen und Katastrophen“, 2. Auflage, Stand 11/2025, www.bbk.bund.de/vorsorge. Dieser Leitfaden ist eine gekürzte, redaktionell überarbeitete Zusammenfassung für Schulungs- und Übungszwecke und ersetzt nicht die Broschüre oder amtliche Anweisungen.", "meta_title": "Vorsorgen für Krisen und Katastrophen – Ratgeber", "meta_subtitle": "Selbstschutz und Notfallvorsorge – kompakt erklärt", "cta": "Bereit, Ihren Haushalt zu prüfen?", "nav_print": "🖨️ Drucken", "num_0_v": "<strong>112</strong>", "num_0_p": "Feuerwehr und Rettungsdienst", "num_1_v": "<strong>110</strong>", "num_1_p": "Polizei", "num_2_v": "<strong>115</strong>", "num_2_p": "Behördenrufnummer", "num_3_v": "<strong>116117</strong>", "num_3_p": "Ärztlicher Bereitschaftsdienst", "nav_checklist": "☑️ Checkliste", "btn_checklist": "☑️ Checkliste starten", "ft_ver_lbl": "Version:", "ft_upd_lbl": "Stand:"}, "en": {"nav_intro": "📌 Overview", "h_intro": "Why Being Prepared Pays Off", "intro_0_p": "Crises can interrupt everyday life anywhere – in Germany and its neighbours too: severe weather, power and water outages, cyber-attacks or sabotage. Those who are prepared stay calmer, can look after themselves and others until help arrives – and relieve the emergency services.", "intro_1_b0": "You know what to do and can therefore stay calmer.", "intro_1_b1": "You can take care of yourself and others until help arrives.", "intro_1_b2": "You relieve the rescue services – so they can help people who cannot help themselves.", "nav_rule10": "1️⃣ 10-Day Rule", "h_rule10": "The Golden Rule: About 10 Days of Self-Reliance", "rule10_0_p": "Every household should ideally be able to manage on its own for about 10 days: water, food, medication, warmth and hygiene. Even a supply for at least 3 days already helps a great deal – every step counts. Build up your stock step by step.", "rule10_1_co": "<strong>Every bit of preparation counts.</strong> Start with three days and gradually extend your supply.", "nav_interrupted": "2️⃣ Life Interrupted", "h_interrupted": "When Everyday Life Is Interrupted", "interrupted_0_p": "An accident, extreme weather or sabotage can damage the networks for electricity, water, gas and mobile phone service. Cyber-attacks can paralyse the IT systems we rely on every day – in hospitals, utilities or supermarkets. It can take time before everyone affected receives help.", "interrupted_1_b0": "<strong>Light &amp; heat:</strong> Lamps, fridges, cookers and heating stop working.", "interrupted_1_b1": "<strong>Water:</strong> Waterworks need electricity – without it, tap water stops flowing.", "interrupted_1_b2": "<strong>Communication:</strong> Mobile networks and the internet may fail.", "interrupted_1_b3": "<strong>Payments:</strong> Electronic payments and cash withdrawals no longer work.", "interrupted_1_b4": "<strong>Medical care &amp; supply:</strong> Hospitals operate at reduced capacity, orders and deliveries are delayed.", "nav_food": "3️⃣ Food &amp; Water", "h_food": "Stocking Food and Water", "food_0_p": "A stock of supplies helps during sudden power cuts, extreme weather, illness or empty supermarket shelves. This is how you put together a sensible supply:", "food_1_b0": "<strong>Non-perishable:</strong> Food that does not need refrigeration.", "food_1_b1": "<strong>Ready to eat:</strong> Food that is edible without cooking – even if the cooker has failed.", "food_1_b2": "<strong>Short cooking time:</strong> Products that need very little energy to prepare.", "food_1_b3": "<strong>Matched:</strong> Adapted to allergies, dietary habits, children and pets.", "food_1_b4": "<strong>Water:</strong> Ideally 2 litres per person per day – 0.5 litres of that for cooking. Don't forget pets!", "nav_warnings": "4️⃣ Warnings", "h_warnings": "Receiving and Understanding Warnings", "warnings_0_p": "The authorities warn about dangers through various channels. Most information reaches you via warning apps and radio; in special danger situations sirens, loudspeaker vehicles and mobile phones also alert you.", "warnings_1_c0_t": "🚨 Siren Warning", "warnings_1_c0_b": "1 min. rising/falling tone", "warnings_1_c0_d": "A rising and falling tone means: danger – get informed!", "warnings_1_c1_t": "✅ Siren All-Clear", "warnings_1_c1_b": "1 min. steady tone", "warnings_1_c1_d": "A steady continuous tone means: the danger is over.", "warnings_1_c2_t": "📱 Mobile Alert", "warnings_1_c2_b": "Cell Broadcast", "warnings_1_c2_d": "Mobile alerts reach you even without an installed app (Cell Broadcast).", "warnings_2_b0": "Download a warning app, e.g. the NINA app – or your country's official warning app.", "warnings_2_b1": "Pass on official warnings to neighbours, friends and family.", "warnings_2_b2": "Keep your phone ready for use, including at night.", "warnings_2_b3": "Take official warnings seriously – they contain important protective measures.", "warnings_2_b4": "<strong>Important:</strong> When power or mobile networks fail, many warning channels stop working – a battery-powered or crank radio is then essential.", "nav_trust": "5️⃣ Trust", "h_trust": "Recognising Trustworthy Information", "trust_0_p": "In crises there are contradictory reports, rumours and deliberate disinformation. Highly emotional or dramatic messages are shared particularly often. Check information before you pass it on:", "trust_1_s0_t": "Check the source", "trust_1_s0_d": "Who is the sender? Is a real name and a full legal notice or imprint given on the website?", "trust_1_s1_t": "Check the facts", "trust_1_s1_d": "Are sources and evidence given? Are the claims based on facts?", "trust_1_s2_t": "Cross-check", "trust_1_s2_d": "Do other trustworthy sources report the same thing?", "trust_2_co": "If you answer any of these questions with “No”: <strong>do not pass the information on</strong> – it could be disinformation.", "nav_psyche": "6️⃣ Fears &amp; Kids", "h_psyche": "Dealing with Fears – Talking to Children About Crises", "psyche_0_p": "Feeling helpless in dangerous situations is normal. Being prepared and knowing what to do reduces fear. These things can help:", "psyche_1_b0": "Stay in contact with others and talk about it.", "psyche_1_b1": "Keep daily routines and make a plan for the day.", "psyche_1_b2": "Exercise, get some air, and allow yourself time to withdraw and rest.", "psyche_1_b3": "Sleep enough, drink enough and eat regularly.", "psyche_1_b4": "Consume only as much news as necessary – fixed media times can help.", "psyche_2_p": "<strong>Children:</strong> Children pick up news through media, school or adult conversations. Take their worries seriously, answer openly, honestly and age-appropriately. Give them a sense of security: “We are watching out for you.”, “We are here for you.”, “We are well prepared.”", "nav_medical": "7️⃣ Medical", "h_medical": "Medical Preparedness", "medical_0_p": "In a crisis, rescue services, hospitals and pharmacies may be temporarily limited. A home pharmacy helps you manage minor emergencies yourself.", "medical_1_b0": "<strong>Personal medication:</strong> A supply for at least 10 days; watch expiry dates and storage.", "medical_1_b1": "<strong>Wound care:</strong> Plasters, gauze bandages, burn dressings, disposable gloves.", "medical_1_b2": "<strong>Basic equipment:</strong> Painkillers, thermometer, remedies for diarrhoea and colds, wound and skin disinfectant, tweezers, scissors, healing ointment.", "medical_1_b3": "<strong>First aid:</strong> Refresh your skills. Chest compressions can save lives in cardiac arrest.", "nav_powerless": "8️⃣ Powerless", "h_powerless": "Cooking and Heating Without Electricity", "powerless_0_p": "During a power cut the electric cooker stops working – a gas cooker often still works. These alternatives exist:", "powerless_1_c0_t": "🏠 Indoors", "powerless_1_c0_b": "Approved for indoor use", "powerless_1_c0_d": "Food warmer with tea light, fondue set with fuel paste, gas stoves approved for indoor use.", "powerless_1_c1_t": "⛺ Outdoors", "powerless_1_c1_b": "Outdoor use only", "powerless_1_c1_d": "Camping stove with gas cartridge, gas or charcoal grill.", "powerless_2_co": "<strong>Carbon monoxide danger:</strong> Indoors, only use equipment approved for that purpose. If oxygen is low, carbon monoxide can form – poisoning is life-threatening. Install certified carbon monoxide detectors. A window cracked open and regular airing reduce the risk.", "powerless_3_b0": "<strong>Heating:</strong> Gas heaters, ethanol fireplaces or paraffin stoves approved for indoor use work without electricity.", "powerless_3_b1": "Warm clothing, blankets and sleeping bags bridge the outage.", "powerless_3_b2": "Keep windows and doors closed to keep rooms warm – but air them out regularly!", "nav_fire": "9️⃣ Fire", "h_fire": "How to Act When There Is a Fire", "fire_0_s0_t": "1. Extinguish with care", "fire_0_s0_d": "Only extinguish the fire if you do not put yourself in danger.", "fire_0_s1_t": "2. Leave the room", "fire_0_s1_d": "Leave the room immediately and close doors and windows – this cuts off the fire's oxygen.", "fire_0_s2_t": "3. Warn and help", "fire_0_s2_d": "Warn people in the household and help them get out.", "fire_0_s3_t": "4. Leave the building", "fire_0_s3_d": "Never flee through smoke-filled rooms – even a few breaths of smoke are life-threatening.", "fire_0_s4_t": "5. Call 112", "fire_0_s4_d": "Call the fire brigade on 112.", "fire_0_s5_t": "6. Warn the neighbours", "fire_0_s5_d": "Warn your neighbourhood. Never put yourself in danger!", "fire_1_b0": "Smoke detectors are important in all rooms – except bathrooms and kitchens.", "fire_1_b1": "Fire extinguishers can put out small fires.", "fire_1_b2": "<strong>Important:</strong> Never extinguish burning fat, wax or liquid fuels with water – only with a fire extinguisher or spray of fire class F.", "nav_documents": "🔟 Docs &amp; Bag", "h_documents": "Secure Documents – Pack an Emergency Bag", "documents_0_p": "If you suddenly have to leave your home, important documents should be within reach and protected: in a fireproof or waterproof container. Also make digital copies and back them up to the cloud or a USB stick.", "documents_1_b0": "Identity: birth certificate, ID card.", "documents_1_b1": "Ownership &amp; rights: land register entries, purchase contracts, insurance, powers of attorney.", "documents_1_b2": "Finance &amp; health: vaccination records, medical findings, password lists.", "documents_1_b3": "Backup: digital copies of all important documents.", "documents_2_p": "<strong>Emergency bag:</strong> Pack a bag in case you have to leave home: warm clothing, sturdy shoes, change of clothes, first-aid material, personal medication, charged power bank, hygiene items, non-perishable food and a water bottle, cash, important documents, flashlight, radio (battery/crank), sleeping bag or blanket. The full list is in the checklist.", "nav_shelter": "1️⃣1️⃣ Seeking Shelter", "h_shelter": "Seeking Shelter – What Matters", "shelter_0_b0": "<strong>Gas/fumes outside:</strong> Go into a building, preferably to upper floors, and close windows and doors. Most gases are heavier than air.", "shelter_0_b1": "<strong>Gas/fumes inside:</strong> Leave the building and seek shelter outdoors.", "shelter_0_b2": "<strong>Radioactivity/explosions:</strong> Go as low as possible: inner rooms, basements, underground garages, subway stations – away from windows and glass.", "shelter_0_b3": "<strong>Flooding/heavy rain:</strong> Seek higher ground and upper floors. Never enter basements or underground garages!", "shelter_0_b4": "<strong>Car:</strong> If gas is outdoors and no building is within reach: shelter in your car, switch off ventilation and air conditioning.", "shelter_1_co": "<strong>The “two-wall rule” for explosions:</strong> Make sure two walls lie between you and the outside. The second wall protects you from splinters and debris if the outer wall is damaged. Avoid the top floor and keep distance from windows, doors and entrances.", "nav_numbers": "📞 Numbers", "num_h": "Important Phone Numbers", "num_col1": "Number", "num_col2": "Purpose", "num_note": "Emergency numbers may differ from country to country. Add the important numbers for your region here – e.g. poison control, hospital, utilities and local government.", "num_source": "Source: Federal Office of Civil Protection and Disaster Assistance (BBK), Germany – brochure “Vorsorgen für Krisen und Katastrophen” (2nd edition, 11/2025), www.bbk.bund.de/vorsorge. This guide is a condensed, editorially adapted summary for training and exercise purposes and does not replace the brochure or official instructions.", "meta_title": "Preparing for Crises and Disasters – Guide", "meta_subtitle": "Self-protection and emergency preparedness – explained concisely", "cta": "Ready to check your household?", "nav_print": "🖨️ Print", "num_0_v": "<strong>112</strong>", "num_0_p": "Fire brigade and emergency medical services", "num_1_v": "<strong>110</strong>", "num_1_p": "Police", "num_2_v": "<strong>115</strong>", "num_2_p": "Citizen services hotline", "num_3_v": "<strong>116117</strong>", "num_3_p": "Out-of-hours medical service", "nav_checklist": "☑️ Checklist", "btn_checklist": "☑️ Start Checklist", "ft_ver_lbl": "Version:", "ft_upd_lbl": "Updated:"}, "es": {"nav_intro": "📌 Resumen", "h_intro": "Por qué merece la pena estar preparado", "intro_0_p": "Las crisis pueden interrumpir la vida cotidiana en cualquier lugar —también en Alemania y los países vecinos—: fenómenos meteorológicos extremos, cortes de electricidad y agua, ciberataques o sabotajes. Quien está preparado permanece más tranquilo, puede cuidar de sí mismo y de los demás hasta que llegue la ayuda y alivia la carga de los servicios de emergencia.", "intro_1_b0": "Sabes qué hacer y por tanto puedes mantener la calma.", "intro_1_b1": "Puedes atenderte a ti mismo y a los demás hasta que llegue la ayuda.", "intro_1_b2": "Alivias a los servicios de emergencia – así pueden ayudar a quienes no pueden valerse por sí mismos.", "nav_rule10": "1️⃣ Regla de 10 días", "h_rule10": "La regla básica: unos 10 días de autosuficiencia", "rule10_0_p": "Idealmente, cada hogar debería poder valerse por sí mismo durante unos 10 días: agua, comida, medicamentos, calor e higiene. Incluso una reserva de al menos 3 días ayuda mucho: cada paso cuenta. Ve ampliando tus provisiones paso a paso.", "rule10_1_co": "<strong>Cada preparación cuenta.</strong> Empieza con tres días y amplía poco a poco tus provisiones.", "nav_interrupted": "2️⃣ Vida interrumpida", "h_interrupted": "Cuando la vida cotidiana se interrumpe", "interrupted_0_p": "Un accidente, fenómenos meteorológicos extremos o un sabotaje pueden dañar las redes de electricidad, agua, gas y telefonía móvil. Los ciberataques pueden paralizar los sistemas informáticos que usamos a diario —en hospitales, suministros o supermercados—. Puede pasar tiempo antes de que todos los afectados reciban ayuda.", "interrupted_1_b0": "<strong>Luz y calor:</strong> Las lámparas, la nevera, la cocina y la calefacción dejan de funcionar.", "interrupted_1_b1": "<strong>Agua:</strong> Las plantas potabilizadoras necesitan electricidad – sin ella deja de salir agua del grifo.", "interrupted_1_b2": "<strong>Comunicación:</strong> Las redes móviles e Internet pueden fallar.", "interrupted_1_b3": "<strong>Pagos:</strong> Los pagos electrónicos y los cajeros automáticos dejan de funcionar.", "interrupted_1_b4": "<strong>Asistencia y suministros:</strong> Los hospitales operan con capacidad reducida; los pedidos y entregas se retrasan.", "nav_food": "3️⃣ Comida y agua", "h_food": "Almacenar alimentos y agua", "food_0_p": "Una reserva ayuda ante cortes repentinos de luz, climatología extrema, enfermedad o estanterías vacías en el supermercado. Así se prepara un suministro sensato:", "food_1_b0": "<strong>No perecedero:</strong> Alimentos que no necesitan refrigeración.", "food_1_b1": "<strong>Listo para comer:</strong> Comida que se puede consumir sin cocinar, aunque no funcione la cocina.", "food_1_b2": "<strong>Poca cocción:</strong> Productos que se preparan con poca energía.", "food_1_b3": "<strong>Adaptado:</strong> A alergias, hábitos alimentarios, niños y mascotas.", "food_1_b4": "<strong>Agua:</strong> Idealmente 2 litros por persona y día – de ellos 0,5 para cocinar. ¡No olvides a las mascotas!", "nav_warnings": "4️⃣ Alertas", "h_warnings": "Recibir y comprender las alertas", "warnings_0_p": "Las autoridades alertan de los peligros a través de varios canales. La mayoría de la información llega mediante aplicaciones de alerta y la radio; en situaciones de peligro especial se suman sirenas, vehículos con megafonía y teléfonos móviles.", "warnings_1_c0_t": "🚨 Alerta de sirena", "warnings_1_c0_b": "Tono ondulante 1 min", "warnings_1_c0_d": "Un tono que sube y baja significa: peligro – ¡infórmate!", "warnings_1_c1_t": "✅ Fin de la alerta", "warnings_1_c1_b": "Tono continuo 1 min", "warnings_1_c1_d": "Un tono continuo significa: el peligro ha pasado.", "warnings_1_c2_t": "📱 Alerta móvil", "warnings_1_c2_b": "Cell Broadcast", "warnings_1_c2_d": "Las alertas móviles llegan aunque no tengas ninguna app instalada (Cell Broadcast).", "warnings_2_b0": "Descarga una aplicación de alertas, por ejemplo la app NINA o la app oficial de tu país.", "warnings_2_b1": "Reenvía las alertas oficiales a vecinos, amigos y familiares.", "warnings_2_b2": "Mantén el móvil operativo, también por la noche.", "warnings_2_b3": "Tómate en serio las alertas oficiales: contienen medidas de protección importantes.", "warnings_2_b4": "<strong>Importante:</strong> Si fallan la electricidad o las redes móviles, muchos canales de alerta dejan de funcionar: entonces una radio de pilas o de manivela es imprescindible.", "nav_trust": "5️⃣ Confianza", "h_trust": "Reconocer la información fiable", "trust_0_p": "En las crisis hay informaciones contradictorias, rumores y desinformación deliberada. Los mensajes muy emocionales o dramáticos se comparten con especial frecuencia. Comprueba la información antes de reenviarla:", "trust_1_s0_t": "Comprueba la fuente", "trust_1_s0_d": "¿Quién es el remitente? ¿Hay un nombre real y un aviso legal completo en el sitio web?", "trust_1_s1_t": "Comprueba los hechos", "trust_1_s1_d": "¿Se citan fuentes y pruebas? ¿Se basan las afirmaciones en hechos?", "trust_1_s2_t": "Contrasta", "trust_1_s2_d": "¿Otras fuentes fiables informan de lo mismo?", "trust_2_co": "Si respondes «no» a cualquiera de estas preguntas: <strong>no reenvíes la información</strong>; podría ser desinformación.", "nav_psyche": "6️⃣ Miedos y niños", "h_psyche": "Gestionar los miedos – hablar con los niños sobre las crisis", "psyche_0_p": "Sentirse impotente en situaciones de peligro es normal. Estar preparado y saber qué hacer reduce el miedo. Esto puede ayudar:", "psyche_1_b0": "Mantén el contacto con otras personas e intercambia impresiones.", "psyche_1_b1": "Mantén rutinas diarias y haz un plan para el día.", "psyche_1_b2": "Muévete, haz deporte y date tiempo para el descanso y las pausas.", "psyche_1_b3": "Duerme lo suficiente, bebe bastante y come con regularidad.", "psyche_1_b4": "Consume solo las noticias necesarias: unos horarios fijos de medios pueden ayudar.", "psyche_2_p": "<strong>Niños:</strong> Los niños perciben las noticias a través de los medios, la escuela o las conversaciones de los adultos. Tómate en serio sus preocupaciones, responde de forma abierta, honesta y adecuada a su edad. Transmíteles seguridad: «Te cuidamos», «Estamos contigo», «Estamos bien preparados».", "nav_medical": "7️⃣ Sanidad", "h_medical": "Preparación sanitaria", "medical_0_p": "En una crisis, las ambulancias, los hospitales y las farmacias pueden estar temporalmente limitados. Un botiquín casero ayuda a resolver por uno mismo las pequeñas emergencias.", "medical_1_b0": "<strong>Medicación personal:</strong> Provisión para al menos 10 días; respeta la caducidad y el almacenamiento.", "medical_1_b1": "<strong>Cuidado de heridas:</strong> Tiritas, vendas de gasa, vendajes para quemaduras, guantes desechables.", "medical_1_b2": "<strong>Equipo básico:</strong> Analgésicos, termómetro, remedios para la diarrea y el resfriado, desinfectante de heridas y de piel, pinzas, tijeras, pomada cicatrizante.", "medical_1_b3": "<strong>Primeros auxilios:</strong> Actualiza tus conocimientos. Las compresiones torácicas salvan vidas en una parada cardiaca.", "nav_powerless": "8️⃣ Sin electricidad", "h_powerless": "Cocinar y calentar sin electricidad", "powerless_0_p": "Durante un corte de luz, la cocina eléctrica deja de funcionar; la de gas suele seguir. Existen estas alternativas:", "powerless_1_c0_t": "🏠 En interiores", "powerless_1_c0_b": "Aprobado para interiores", "powerless_1_c0_d": "Calientaplatos con vela de té, fondue con pasta de combustible, hornillos de gas aprobados para interiores.", "powerless_1_c1_t": "⛺ Al aire libre", "powerless_1_c1_b": "Solo al aire libre", "powerless_1_c1_d": "Hornillo de camping con cartucho de gas, barbacoa de gas o carbón.", "powerless_2_co": "<strong>Peligro de monóxido de carbono:</strong> En interiores usa únicamente aparatos aprobados para ello. Si falta oxígeno, puede formarse monóxido de carbono: la intoxicación pone en peligro la vida. Instala detectores de monóxido de carbono certificados. Ventilar con regularidad reduce el riesgo.", "powerless_3_b0": "<strong>Calefacción:</strong> Los calentadores de gas, las chimeneas de etanol o las estufas de queroseno aprobados para interiores funcionan sin electricidad.", "powerless_3_b1": "La ropa de abrigo, las mantas y los sacos de dormir ayudan a superar el corte.", "powerless_3_b2": "Mantén ventanas y puertas cerradas para conservar el calor, ¡pero ventila con regularidad!", "nav_fire": "9️⃣ Incendio", "h_fire": "Cómo actuar ante un incendio", "fire_0_s0_t": "1. Apaga con cuidado", "fire_0_s0_d": "Apaga el incendio solo si no te pones en peligro.", "fire_0_s1_t": "2. Sal de la habitación", "fire_0_s1_d": "Sal de la habitación de inmediato y cierra puertas y ventanas: así privas al fuego de oxígeno.", "fire_0_s2_t": "3. Alerta y ayuda", "fire_0_s2_d": "Alerta a quienes estén en la vivienda y ayúdales a salir.", "fire_0_s3_t": "4. Sal del edificio", "fire_0_s3_d": "Nunca huyas por habitaciones llenas de humo: unas pocas bocanadas ya son mortales.", "fire_0_s4_t": "5. Llama al 112", "fire_0_s4_d": "Llama a los bomberos al 112.", "fire_0_s5_t": "6. Avisa a los vecinos", "fire_0_s5_d": "Avisa a tu vecindario. ¡No te pongas jamás en peligro!", "fire_1_b0": "Los detectores de humo son importantes en todas las habitaciones, excepto baño y cocina.", "fire_1_b1": "Con un extintor se apagan los incendios pequeños.", "fire_1_b2": "<strong>Importante:</strong> Nunca apagues con agua grasa, cera o combustibles líquidos en llamas: utiliza un extintor o spray de clase F.", "nav_documents": "🔟 Documentos y equipaje", "h_documents": "Protege documentos – prepara el equipaje de emergencia", "documents_0_p": "Si tienes que abandonar tu casa de repente, los documentos importantes deben estar a mano y protegidos: en un contenedor ignífugo o impermeable. Haz además copias digitales y guárdalas en la nube o en un pendrive.", "documents_1_b0": "Identidad: certificado de nacimiento, documento de identidad.", "documents_1_b1": "Propiedad y derechos: inscripciones registrales, contratos de compra, seguros, poderes.", "documents_1_b2": "Finanzas y salud: cartilla de vacunación, informes médicos, listas de contraseñas.", "documents_1_b3": "Copia de seguridad: copias digitales de todos los documentos importantes.", "documents_2_p": "<strong>Equipaje de emergencia:</strong> Prepara una bolsa por si tienes que salir de casa: ropa de abrigo, calzado resistente, ropa de repuesto, material de primeros auxilios, medicación personal, batería externa cargada, artículos de higiene, comida no perecedera y botella de agua, efectivo, documentos importantes, linterna, radio (pilas/manivela), saco de dormir o manta. La lista completa está en la lista de verificación.", "nav_shelter": "1️⃣1️⃣ Buscar refugio", "h_shelter": "Buscar refugio – lo esencial", "shelter_0_b0": "<strong>Gas/vapores en el exterior:</strong> Entra en un edificio, a ser posible en plantas altas, y cierra ventanas y puertas. La mayoría de los gases son más pesados que el aire.", "shelter_0_b1": "<strong>Gas/vapores en el interior:</strong> Sal del edificio y busca refugio al aire libre.", "shelter_0_b2": "<strong>Radiactividad/explosiones:</strong> Sitúate lo más bajo posible: habitaciones interiores, sótanos, garajes subterráneos, estaciones de metro – lejos de ventanas y superficies de cristal.", "shelter_0_b3": "<strong>Inundaciones/lluvias intensas:</strong> Busca zonas y plantas elevadas. ¡No entres nunca en sótanos ni garajes subterráneos!", "shelter_0_b4": "<strong>Coche:</strong> Si hay gases al aire libre y no hay ningún edificio cerca: refúgiate en el coche y apaga ventilación y aire acondicionado.", "shelter_1_co": "<strong>La «regla de las dos paredes» ante explosiones:</strong> Asegúrate de que haya dos paredes entre tú y el exterior. La segunda pared protege de cristales y escombros si la fachada resulta dañada. Evita la última planta y mantén distancia de ventanas, puertas y entradas.", "nav_numbers": "📞 Números", "num_h": "Números de teléfono importantes", "num_col1": "Número", "num_col2": "Finalidad", "num_note": "Los números de emergencia pueden variar según el país. Añade aquí los números importantes de tu región, por ejemplo: intoxicaciones, hospital, suministros y ayuntamiento.", "num_source": "Fuente: Oficina Federal de Protección Civil y Asistencia en Catástrofes de Alemania (BBK) – folleto «Vorsorgen für Krisen und Katastrophen» (2.ª edición, 11/2025), www.bbk.bund.de/vorsorge. Esta guía es un resumen condensado y adaptado para fines de formación y ejercicios; no sustituye al folleto ni a las instrucciones oficiales.", "meta_title": "Prepararse ante crisis y catástrofes – Guía", "meta_subtitle": "Autoprotección y preparación ante emergencias, explicado de forma clara", "cta": "¿Listo para revisar tu hogar?", "nav_print": "🖨️ Imprimir", "num_0_v": "<strong>112</strong>", "num_0_p": "Bomberos y urgencias médicas", "num_1_v": "<strong>110</strong>", "num_1_p": "Policía", "num_2_v": "<strong>115</strong>", "num_2_p": "Número de atención ciudadana", "num_3_v": "<strong>116117</strong>", "num_3_p": "Urgencias médicas extrahospitalarias", "nav_checklist": "☑️ Lista", "btn_checklist": "☑️ Iniciar lista de verificación", "ft_ver_lbl": "Versión:", "ft_upd_lbl": "Actualizado:"}, "no": {"nav_intro": "📌 Oversikt", "h_intro": "Hvorfor det lønner seg å være forberedt", "intro_0_p": "Kriser kan avbryte hverdagen hvor som helst – også i Tyskland og nabolandene: ekstremvær, strøm- og vannbrudd, cyberangrep eller sabotasje. Den som er forberedt, forblir roligere, kan ta vare på seg selv og andre til hjelpen kommer – og avlaster nødetatene.", "intro_1_b0": "Du vet hva du skal gjøre og kan dermed holde deg roligere.", "intro_1_b1": "Du kan ta vare på deg selv og andre til hjelpen kommer.", "intro_1_b2": "Du avlaster nødetatene – slik kan de hjelpe dem som ikke kan hjelpe seg selv.", "nav_rule10": "1️⃣ 10-dagersregelen", "h_rule10": "Grunnregelen: omtrent 10 dager med selvforsyning", "rule10_0_p": "Hver husstand bør ideelt sett kunne klare seg selv i omtrent 10 dager: vann, mat, medisiner, varme og hygiene. Selv et lager for minst 3 dager hjelper mye – hvert skritt teller. Bygg opp lageret ditt trinn for trinn.", "rule10_1_co": "<strong>All forberedelse teller.</strong> Start med tre dager og utvid lageret gradvis.", "nav_interrupted": "2️⃣ Hverdagen avbrutt", "h_interrupted": "Når hverdagen blir avbrutt", "interrupted_0_p": "En ulykke, ekstremvær eller sabotasje kan skade strøm-, vann-, gass- og mobilnettet. Cyberangrep kan lamme IT-systemene vi bruker i hverdagen – på sykehus, i forsyningsverk eller supermarkeder. Det kan ta tid før alle berørte får hjelp.", "interrupted_1_b0": "<strong>Lys og varme:</strong> Lamper, kjøleskap, komfyr og oppvarming slutter å virke.", "interrupted_1_b1": "<strong>Vann:</strong> Vannverkene trenger strøm – uten strøm stopper vannet fra springen.", "interrupted_1_b2": "<strong>Kommunikasjon:</strong> Mobilnettet og internett kan falle ut.", "interrupted_1_b3": "<strong>Betaling:</strong> Elektronisk betaling og uttak i minibank fungerer ikke lenger.", "interrupted_1_b4": "<strong>Helse og forsyning:</strong> Sykehus går med redusert kapasitet, bestillinger og leveranser blir forsinket.", "nav_food": "3️⃣ Mat og vann", "h_food": "Lager for mat og vann", "food_0_p": "Et lager hjelper ved plutselig strømbrudd, ekstremvær, sykdom eller tomme butikkhyller. Slik setter du sammen et fornuftig lager:", "food_1_b0": "<strong>Lang holdbarhet:</strong> Mat som ikke trenger kjøling.", "food_1_b1": "<strong>Klar til å spise:</strong> Mat som kan spises uten tilberedning – selv om komfyren ikke virker.", "food_1_b2": "<strong>Kort koketid:</strong> Produkter som kan lages med lite energi.", "food_1_b3": "<strong>Tilpasset:</strong> Ta hensyn til allergier, matvaner, barn og kjæledyr.", "food_1_b4": "<strong>Vann:</strong> Ideelt 2 liter per person per dag – av dette 0,5 liter til matlaging. Husk også kjæledyrene!", "nav_warnings": "4️⃣ Varslinger", "h_warnings": "Motta og forstå varsler", "warnings_0_p": "Myndighetene varsler om farer gjennom flere kanaler. Mest informasjon får du via varslingsapper og radio; i spesielle faresituasjoner varsler også sirener, høyttalerbiler og mobiltelefoner.", "warnings_1_c0_t": "🚨 Sirenevarsel", "warnings_1_c0_b": "1 min. stigende og synkende tone", "warnings_1_c0_d": "En stigende og synkende tone betyr: fare – hold deg informert!", "warnings_1_c1_t": "✅ Sirene «fare over»", "warnings_1_c1_b": "1 min. jevn tone", "warnings_1_c1_d": "En jevn, sammenhengende tone betyr: faren er over.", "warnings_1_c2_t": "📱 Mobilvarsel", "warnings_1_c2_b": "Cell Broadcast", "warnings_1_c2_d": "Mobilvarsel når deg også uten installert app (Cell Broadcast).", "warnings_2_b0": "Last ned en varslingsapp, for eksempel NINA – eller landets offisielle varslingsapp.", "warnings_2_b1": "Videreformidle offisielle varsler til naboer, venner og familie.", "warnings_2_b2": "Hold mobilen klar til bruk, også om natten.", "warnings_2_b3": "Ta offisielle varsler på alvor – de inneholder viktige beskyttelsestiltak.", "warnings_2_b4": "<strong>Viktig:</strong> Ved strøm- eller mobilnettbrudd fungerer mange varslingskanaler ikke – en batteri- eller sveiveradio er da uunnværlig.", "nav_trust": "5️⃣ Tillit", "h_trust": "Kjenne igjen pålitelig informasjon", "trust_0_p": "I kriser finnes det motstridende meldinger, rykter og bevisst desinformasjon. Særlig emosjonelle og dramatiske meldinger deles ofte. Sjekk informasjonen før du videresender den:", "trust_1_s0_t": "Sjekk kilden", "trust_1_s0_d": "Hvem er avsenderen? Er det oppgitt fullt navn og fullstendig utgiverinformasjon på nettsiden?", "trust_1_s1_t": "Sjekk fakta", "trust_1_s1_d": "Oppgis det kilder og dokumentasjon? Er påstandene basert på fakta?", "trust_1_s2_t": "Kryssjekk", "trust_1_s2_d": "Rapporterer også andre pålitelige kilder det samme?", "trust_2_co": "Hvis du svarer «nei» på ett av disse spørsmålene: <strong>ikke videresend informasjonen</strong> – det kan være desinformasjon.", "nav_psyche": "6️⃣ Frykt og barn", "h_psyche": "Håndtere frykt – snakke med barn om kriser", "psyche_0_p": "Det er normalt å føle seg hjelpeløs i faresituasjoner. Å være forberedt og vite hva man kan gjøre, reduserer frykten. Dette kan hjelpe:", "psyche_1_b0": "Hold kontakt med andre og snakk sammen.", "psyche_1_b1": "Behold daglige rutiner og lag en plan for dagen.", "psyche_1_b2": "Beveg deg, mosjoner, og gi deg selv tid til hvile og pauser.", "psyche_1_b3": "Sov nok, drikk nok og spis regelmessig.", "psyche_1_b4": "Konsumer bare så mye nyheter som nødvendig – faste medietider kan hjelpe.", "psyche_2_p": "<strong>Barn:</strong> Barn fanger opp nyheter gjennom medier, skole eller voksnes samtaler. Ta bekymringene deres på alvor, svar åpent, ærlig og alderstilpasset. Gi dem trygghet: «Vi passer på deg», «Vi er her for deg», «Vi er godt forberedt».", "nav_medical": "7️⃣ Medisinsk", "h_medical": "Medisinsk beredskap", "medical_0_p": "I en krise kan ambulansetjenester, sykehus og apotek være midlertidig begrenset. Et hjemmeapotek hjelper deg å håndtere mindre nødssituasjoner selv.", "medical_1_b0": "<strong>Personlige medisiner:</strong> Lager for minst 10 dager; følg holdbarhet og oppbevaring.", "medical_1_b1": "<strong>Sårstell:</strong> Plaster, gasbind, bandasjer for brannsår, engangshansker.", "medical_1_b2": "<strong>Grunnutstyr:</strong> Smertestillende, termometer, midler mot diaré og forkjølelse, sår- og huddesinfeksjon, pinsett, saks, helingssalve.", "medical_1_b3": "<strong>Førstehjelp:</strong> Frisk opp kunnskapene dine. Hjertekompresjon kan redde liv ved hjertestans.", "nav_powerless": "8️⃣ Uten strøm", "h_powerless": "Lage mat og varme uten strøm", "powerless_0_p": "Ved strømbrudd slutter den elektriske komfyren å virke – en gasskomfyr fungerer ofte. Disse alternativene finnes:", "powerless_1_c0_t": "🏠 Innendørs", "powerless_1_c0_b": "Godkjent for innendørs bruk", "powerless_1_c0_d": "Varmestativ med telys, fonduegryte med brennpasta, gasskokeapparat godkjent for innendørs bruk.", "powerless_1_c1_t": "⛺ Utendørs", "powerless_1_c1_b": "Kun utendørs", "powerless_1_c1_d": "Stormkjøkken med gasskassett, gass- eller kullgrill.", "powerless_2_co": "<strong>Kullmonoksidfare:</strong> Innendørs må du kun bruke apparater som er godkjent for det. Ved lite oksygen kan det dannes kullmonoksid – forgiftning er livsfarlig. Installer sertifiserte kullmonoksidvarslere. Sørg for lufting.", "powerless_3_b0": "<strong>Oppvarming:</strong> Gassovner, etanolpeiser og parafinovner godkjent for innendørs bruk virker også uten strøm.", "powerless_3_b1": "Varme klær, tepper og soveposer hjelper gjennom bruddet.", "powerless_3_b2": "Hold vinduer og dører lukket for å unngå nedkjøling – men luft jevnlig!", "nav_fire": "9️⃣ Brann", "h_fire": "Slik handler du ved brann", "fire_0_s0_t": "1. Slokk med varsomhet", "fire_0_s0_d": "Slokk brannen bare hvis du ikke setter deg selv i fare.", "fire_0_s1_t": "2. Forlat rommet", "fire_0_s1_d": "Forlat rommet umiddelbart og lukk dører og vinduer – da fratas brannen oksygen.", "fire_0_s2_t": "3. Varsle og hjelp", "fire_0_s2_d": "Varsle personer i husstanden og hjelp dem ut.", "fire_0_s3_t": "4. Forlat bygningen", "fire_0_s3_d": "Flykt aldri gjennom røykfylte rom – bare noen få drag med branngass er livsfarlig.", "fire_0_s4_t": "5. Ring 112", "fire_0_s4_d": "Ring brannvesenet på 112.", "fire_0_s5_t": "6. Varsle naboene", "fire_0_s5_d": "Varsle nabolaget. Sett deg aldri selv i fare!", "fire_1_b0": "Røykvarslere er viktige i alle rom – unntatt bad og kjøkken.", "fire_1_b1": "Med brannslukker kan du slokke mindre branner.", "fire_1_b2": "<strong>Viktig:</strong> Slokk aldri brennende fett, voks eller flytende brennstoff med vann – bruk brannslukker eller slokkespray av brannklasse F.", "nav_documents": "🔟 Dokumenter og nødveske", "h_documents": "Sikre dokumenter – pakke nødveske", "documents_0_p": "Hvis du plutselig må forlate hjemmet, bør viktige dokumenter være tilgjengelige og beskyttet: i en brannsikker eller vanntett beholder. Lag også digitale kopier og sikre dem i skyen eller på en USB-pinne.", "documents_1_b0": "Identitet: fødselsattest, legitimasjon.", "documents_1_b1": "Eierskap og rettigheter: matrikkeloppføringer, kjøpekontrakter, forsikringer, fullmakter.", "documents_1_b2": "Økonomi og helse: vaksinasjonskort, medisinske journaler, passordlister.", "documents_1_b3": "Sikkerhetskopi: digitale kopier av alle viktige dokumenter.", "documents_2_p": "<strong>Nødveske:</strong> Pakk en veske i tilfelle du må forlate hjemmet: varme klær, solide sko, skifteklær, førstehjelpsutstyr, personlige medisiner, oppladet powerbank, hygieneartikler, holdbar mat og drikkeflaske, kontanter, viktige dokumenter, lommelykt, radio (batteri/sveiv), sovepose eller teppe. Fullstendig liste finner du i sjekklisten.", "nav_shelter": "1️⃣1️⃣ Søke ly", "h_shelter": "Å søke ly – hva som teller", "shelter_0_b0": "<strong>Gass/damp utendørs:</strong> Gå inn i en bygning, helst til øvre etasjer, og lukk vinduer og dører. De fleste gasser er tyngre enn luft.", "shelter_0_b1": "<strong>Gass/damp inne:</strong> Forlat bygningen og søk ly utendørs.", "shelter_0_b2": "<strong>Radioaktivitet/eksplosjoner:</strong> Søk så langt ned som mulig: innerom, kjellere, parkeringshus under bakken, T-banestasjoner – vekk fra vinduer og glass.", "shelter_0_b3": "<strong>Flom/ekstrem nedbør:</strong> Søk til høyereliggende områder og etasjer. Gå aldri ned i kjelleren eller parkeringshus under bakken!", "shelter_0_b4": "<strong>Bil:</strong> Ved gass utendørs og ingen bygning i nærheten: søk ly i bilen og slå av ventilasjon og klimaanlegg.", "shelter_1_co": "<strong>«To-veggsregelen» ved eksplosjoner:</strong> Pass på at det er to vegger mellom deg og utsiden. Den andre veggen beskytter mot splinter og bygningsrester hvis ytterveggen skades. Unngå øverste etasje og hold avstand til vinduer, dører og innganger.", "nav_numbers": "📞 Numre", "num_h": "Viktige telefonnumre", "num_col1": "Nummer", "num_col2": "Formål", "num_note": "Nødnumre kan variere fra land til land. Fyll inn viktige numre for din region her – f.eks. giftinformasjon, sykehus, forsyningsselskaper og lokale myndigheter.", "num_source": "Kilde: Tysklands føderale kontor for sivil beskyttelse og katastrofehjelp (BBK) – brosjyren «Vorsorgen für Krisen und Katastrophen» (2. utgave, 11/2025), www.bbk.bund.de/vorsorge. Denne veilederen er et forkortet, redaksjonelt tilpasset sammendrag for opplærings- og øvelsesformål og erstatter ikke brosjyren eller offisielle instrukser.", "meta_title": "Beredskap for kriser og katastrofer – Veileder", "meta_subtitle": "Selvbeskyttelse og nødberedskap – kort forklart", "cta": "Klar for å sjekke husstanden din?", "nav_print": "🖨️ Skriv ut", "num_0_v": "<strong>112</strong>", "num_0_p": "Brann og akuttmedisinsk nødhjelp", "num_1_v": "<strong>110</strong>", "num_1_p": "Politiet", "num_2_v": "<strong>115</strong>", "num_2_p": "Kommunal servicetelefon", "num_3_v": "<strong>116117</strong>", "num_3_p": "Medisinsk vakttelefon", "nav_checklist": "☑️ Sjekkliste", "btn_checklist": "☑️ Start sjekklisten", "ft_ver_lbl": "Versjon:", "ft_upd_lbl": "Oppdatert:"}};
+</script>
+<script>
+
+function getInitialLang() {
+  var p = null;
+  try { p = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+  if (p && I18N[p]) return p;
+  try {
+    var h = (window.location.hash || '').replace('#', '').toLowerCase();
+    if (h && I18N[h]) return h;
+  } catch (e) {}
+  try {
+    var s = localStorage.getItem('bbk_lang');
+    if (s && I18N[s]) return s;
+  } catch (e) {}
+  return 'de';
+}
+
+function changeLanguage(lang) {
+  if (!lang || !I18N[lang]) lang = 'de';
+  var dict = I18N[lang];
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('bbk_lang', lang); } catch (e) {}
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    var k = el.getAttribute('data-i18n');
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  var sel = document.getElementById('lang-select');
+  if (sel && sel.value !== lang) sel.value = lang;
+  if (dict['meta_title']) {
+    document.title = dict['meta_title'] + ' | LAXNORTHEAST · WLNET-OE';
+  }
+  if (typeof afterLangChange === 'function') afterLangChange(lang);
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  var initLang = getInitialLang();
+  changeLanguage(initLang);
+  var sel = document.getElementById('lang-select');
+  if (sel) {
+    sel.value = initLang;
+    sel.addEventListener('change', function () {
+      changeLanguage(this.value);
+    });
+  }
+  var sb = document.getElementById('progress-bar');
+  if (sb) {
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var p = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      sb.style.width = p + '%';
+    });
+  }
+  var nav = document.getElementById('navbar');
+  if (nav) {
+    var pills = nav.querySelectorAll('.nav-pill');
+    window.addEventListener('scroll', function () {
+      var pos = (window.scrollY || document.documentElement.scrollTop) + 80;
+      pills.forEach(function (p) {
+        var target = document.querySelector(p.getAttribute('href'));
+        if (target && target.offsetTop <= pos) {
+          pills.forEach(function (x) { x.classList.remove('active'); });
+          p.classList.add('active');
+        }
+      });
+    });
+  }
+});
+function triggerPrint() { try { window.print(); } catch (e) {} }
+
+</script>
+</body>
+</html>

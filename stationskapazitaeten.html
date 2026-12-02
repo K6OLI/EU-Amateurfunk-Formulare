@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stationskapazitäten & Behördenanbindung</title>
+    <style>
+/* ============================================================================
+   LAXNORTHEAST EU DESIGN SYSTEM 01 (laxnortheast-eu-design-01) (Updated: 2026-11-30)
+   Single-File Standalone HTML + Winlink Express Composer & Viewer Pattern
+   100% Offline-Safe (Zero External Font/CSS Dependencies)
+
+   SECTION 1: CSS VARIABLES (EU Color Scheme & Design Tokens) - CORE DEFINITION
+   ============================================================================ */
+:root {
+    /* Official European Union (EU) Primary Brand Palette */
+    --eu-blue:        #003399;      /* EU Reflex Blue: header, primary buttons, headings */
+    --eu-blue-dark:   #002266;      /* Dark EU Blue: button hover, high-contrast text on gold */
+    --eu-blue-mid:    #004494;      /* EC Web Blue: focus rings, links, secondary accent */
+    --eu-blue-light:  #E8EEF7;      /* Soft EU tint: dividers, import section, subject bar */
+    --eu-gold:        #FFCC00;      /* EU Star Yellow/Gold: header stripe, badge, section bar */
+    --eu-gold-hover:  #E6B800;      /* EU Gold hover state */
+    --eu-gold-dark:   #997300;      /* High-contrast gold border/accent on light surfaces */
+    --eu-gold-light:  #FFF8D6;      /* Soft gold callout / reply sub-box background */
+
+    /* Surfaces & Borders */
+    --surface:        #F4F6FA;      /* Page background & locked viewer field fill */
+    --white:          #FFFFFF;
+    --border:         #C2CEE0;      /* Default input & section border */
+    --border-dark:    #7F93B3;      /* Focused/emphasized borders */
+
+    /* Semantic Status Colors (Colorblind-Safe, WCAG AA/AAA) */
+    --info:           #005A8C;      /* Info / Winlink viewer banner / lookup progress */
+    --info-bg:        #E3F2FA;
+    --ok:             #166534;      /* Valid coordinates / KRITIS normal */
+    --ok-bg:          #DCFCE7;
+    --warn:           #854D0E;      /* Warnings / KRITIS degraded / approximate IP fix */
+    --warn-bg:        #FEF3C7;
+    --danger:         #991B1B;      /* Errors / invalid coordinates / required asterisk */
+    --danger-bg:      #FEE2E2;
+
+    /* Typography & Layout */
+    --font-sans:      'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --text-primary:   #10203D;
+    --text-secondary: #3B4E6B;
+    --text-muted:     #5F718D;
+    --radius:         8px;
+    --radius-sm:      4px;
+    --shadow-sm:      0 1px 4px rgba(0, 51, 153, 0.08);
+
+    /* Tactical Priority Levels — DV 102 / Vierfach-Vordruck (Color + Label + Border) */
+    --pri-high-bg:    #FEE2E2;  --pri-high-col: #991B1B;  --pri-high-bdr: #DC2626; /* Staatsnot / Blitz */
+    --pri-med-bg:     #FEF3C7;  --pri-med-col:  #854D0E;  --pri-med-bdr:  #D97706; /* Sofort / Dringend */
+    --pri-low-bg:     #E3F2FA;  --pri-low-col:  #004494;  --pri-low-bdr:  #005A8C; /* Einfach / Routine */
+
+    /* KRITIS Infrastructure & EMS-98 Severity Status */
+    --st-ok-bg:       #DCFCE7;  --st-ok:        #166534;  /* Normal / Intakt */
+    --st-warn-bg:     #FEF3C7;  --st-warn:      #854D0E;  /* Eingeschränkt / Gestört */
+    --st-danger-bg:   #FEE2E2;  --st-danger:    #991B1B;  /* Ausgefallen / Kritisch */
+    --st-unknown-bg:  #E8EEF7;  --st-unknown:   #3B4E6B;  /* Unbekannt */
+}
+
+/* ============================================================================
+   SECTION 2: GLOBAL RESET & BODY
+   ============================================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-sans);
+    background: var(--surface);
+    color: var(--text-primary);
+    line-height: 1.55;
+    padding: 16px;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 940px; margin: 0 auto; }
+
+/* ============================================================================
+   SECTION 3: EU HEADER & TOP NAVIGATION BAR
+   (Neutral Civil Protection Branding — No Group/Version Text in <header>)
+   ============================================================================ */
+header {
+    background: var(--eu-blue);
+    color: var(--white);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 18px 24px 16px;
+    border-bottom: 4px solid var(--eu-gold);
+}
+
+.header-badge {
+    display: inline-block;
+    background: var(--eu-gold);
+    color: var(--eu-blue-dark);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+
+header h1 { font-size: 1.45rem; font-weight: 700; margin-bottom: 3px; color: var(--white); }
+header .subtitle { font-size: 0.85rem; color: #DCE6F7; }
+
+.top-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.top-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+.top-nav-btn:hover { background: rgba(255, 255, 255, 0.25); border-color: var(--eu-gold); }
+.top-nav-btn:focus-visible { outline: 3px solid var(--eu-gold); outline-offset: 2px; }
+
+select.top-nav-btn {
+    width: auto;
+    padding-right: 28px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23ffffff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: calc(100% - 9px) center;
+}
+select.top-nav-btn option { background: var(--eu-blue-dark); color: var(--white); }
+
+/* ============================================================================
+   SECTION 4: SECTIONS, FIELDS, GRIDS & GERMAN FORM COMPONENTS
+   Key Principle: Report/Agency Data first, Radio Operator & Coordinates second,
+                  Export & Winlink Submit third, Import fourth, Footer last.
+   ============================================================================ */
+section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 18px 22px;
+    box-shadow: var(--shadow-sm);
+}
+
+section:first-of-type, section.first { border-top: 1px solid var(--border); }
+section:last-of-type { border-radius: 0 0 var(--radius) var(--radius); }
+
+.originator-section { border-top: 3px solid var(--eu-gold-dark) !important; background: #FFFDF5; }
+.operator-section { border-top: 3px solid var(--eu-blue) !important; background: var(--white); }
+.export-section   { border-top: 3px solid var(--eu-gold) !important; }
+.import-section   { background: var(--eu-blue-light); border-top: 3px solid var(--eu-blue-mid) !important; }
+
+h2 {
+    font-size: 0.82rem; font-weight: 700;
+    color: var(--eu-blue); text-transform: uppercase; letter-spacing: 0.06em;
+    padding-bottom: 8px; margin-bottom: 14px;
+    border-bottom: 2px solid var(--eu-blue-light);
+    display: flex; align-items: center; gap: 8px;
+}
+h2::before {
+    content: ''; display: block;
+    width: 4px; height: 15px;
+    background: var(--eu-gold); border-radius: 2px; flex-shrink: 0;
+}
+
+.field-group { margin-bottom: 14px; }
+.field-group:last-child { margin-bottom: 0; }
+
+label {
+    display: block; font-weight: 600;
+    font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 5px;
+}
+label.required::after { content: " *"; color: var(--danger); font-weight: 700; }
+
+input[type="text"], input[type="date"], input[type="time"], input[type="datetime-local"],
+input[type="number"], input[type="tel"], input[type="email"],
+select:not(.top-nav-btn), textarea {
+    width: 100%; padding: 9px 12px;
+    border: 2px solid var(--border); border-radius: var(--radius);
+    font-size: 0.95rem; font-family: inherit;
+    color: var(--text-primary); background: var(--white);
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+input#callsign { text-transform: uppercase; font-weight: 700; }
+input:focus, select:not(.top-nav-btn):focus, textarea:focus {
+    outline: none; border-color: var(--eu-blue-mid);
+    box-shadow: 0 0 0 3px rgba(0, 68, 148, 0.18);
+}
+
+/* Coordinate validation visual states */
+input.coord-valid {
+    border-color: var(--ok) !important;
+    background-color: #F6FEF9;
+}
+input.coord-invalid {
+    border-color: var(--danger) !important;
+    background-color: #FFF5F5;
+    box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.12);
+}
+
+.input-action { display: flex; gap: 8px; }
+.input-action input { flex: 1; min-width: 0; }
+.dt-picker-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dt-picker-row input[type="datetime-local"] { flex: 1; min-width: 215px; }
+.tz-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 5px 10px; border-radius: var(--radius-sm);
+    font-size: 0.78rem; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap;
+}
+.tz-pill.local { background: var(--eu-gold-light); color: var(--eu-blue-dark); border: 1.5px solid var(--eu-gold-dark); }
+.tz-pill.utc   { background: var(--eu-blue); color: var(--white); border: 1.5px solid var(--eu-blue-dark); }
+.time-xcheck {
+    font-size: 0.78rem; font-weight: 600; margin-top: 6px;
+    padding: 5px 10px; border-radius: var(--radius-sm);
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary);
+}
+.time-xcheck.ok   { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.time-xcheck.warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+.helper-text, .section-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+.section-note { margin-bottom: 10px; }
+
+.grid-2   { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3   { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.grid-4   { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+.grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+.grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; }
+.full     { grid-column: 1 / -1; }
+
+@media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-4, .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; }
+}
+
+/* Radio Pills, Checklists & Score/Evaluation Cards (BBK, EMS-98, Wetter, Station) */
+.radio-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.radio-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; background: var(--white);
+    border: 2px solid var(--border); border-radius: var(--radius);
+    font-weight: 500; font-size: 0.88rem; color: var(--text-primary);
+    cursor: pointer; margin-bottom: 0;
+}
+.radio-pill:hover { border-color: var(--eu-blue-mid); }
+.radio-pill input[type="radio"], .radio-pill input[type="checkbox"] {
+    width: 16px; height: 16px; accent-color: var(--eu-blue); cursor: pointer;
+}
+
+.checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+@media (max-width: 640px) { .checklist-grid { grid-template-columns: 1fr; } }
+.checklist-grid label {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-weight: 500; font-size: 0.88rem; color: var(--text-primary);
+    cursor: pointer; padding: 8px 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); margin-bottom: 0;
+}
+.checklist-grid label:hover { border-color: var(--eu-blue-mid); background: var(--white); }
+.checklist-grid input[type="checkbox"] {
+    width: 18px; height: 18px; cursor: pointer; margin-top: 2px;
+    flex-shrink: 0; accent-color: var(--eu-blue);
+}
+
+.results-card, .score-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--eu-gold);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-top: 14px;
+    box-shadow: var(--shadow-sm);
+}
+.sub-label {
+    font-size: 0.78rem; font-weight: 700; color: var(--eu-blue);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin: 14px 0 6px; padding-bottom: 4px;
+    border-bottom: 1px dashed var(--border);
+}
+.ems-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 20px;
+    font-weight: 800; font-size: 0.92rem;
+    background: var(--eu-gold); color: var(--eu-blue-dark);
+    border: 1px solid var(--eu-gold-dark); margin-right: 8px;
+}
+.spec-table {
+    width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.84rem;
+}
+.spec-table th, .spec-table td {
+    border: 1px solid var(--border); padding: 7px 10px; text-align: left;
+}
+.spec-table th { background: var(--eu-blue-light); color: var(--eu-blue-dark); font-weight: 700; }
+.hidden { display: none !important; }
+
+/* ============================================================================
+   SECTION 5: BUTTONS, STATUS BOXES, VIEWER MODE, EXPORT BAR & FOOTER
+   ============================================================================ */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 18px; border: 2px solid transparent; border-radius: var(--radius);
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    transition: all 0.15s; white-space: nowrap; font-family: inherit;
+}
+.btn:focus-visible { outline: 3px solid var(--eu-gold); outline-offset: 2px; }
+.btn-primary   { background: var(--eu-blue); color: var(--white); }
+.btn-primary:hover   { background: var(--eu-blue-dark); }
+.btn-secondary { background: var(--white); color: var(--eu-blue); border-color: var(--eu-blue); }
+.btn-secondary:hover { background: var(--eu-blue-light); }
+/* EU Gold button uses dark EU blue text for WCAG AAA (10.7:1) contrast */
+.btn-gold      { background: var(--eu-gold); color: var(--eu-blue-dark); border-color: var(--eu-gold-dark); font-weight: 700; }
+.btn-gold:hover      { background: var(--eu-gold-hover); }
+.btn-danger    { background: var(--danger); color: var(--white); }
+.btn-danger:hover    { background: #7F1D1D; }
+.btn-sm  { padding: 6px 13px; font-size: 0.82rem; }
+.btn-xs  { padding: 3px 9px;  font-size: 0.75rem; }
+
+/* Required so <input type="submit" class="btn"> sizes cleanly alongside <button> */
+input.btn, button.btn { width: auto; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* Unified Status Feedback Box (GPS / PC Location / Coordinate Validation) */
+.status-box {
+    display: none;
+    font-size: 0.83rem;
+    font-weight: 600;
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    line-height: 1.45;
+}
+.status-box.visible     { display: block; }
+.status-box.status-info { background: var(--info-bg);   color: var(--info);   border-color: var(--info); }
+.status-box.status-ok   { background: var(--ok-bg);     color: var(--ok);     border-color: var(--ok); }
+.status-box.status-warn { background: var(--warn-bg);   color: var(--warn);   border-color: var(--warn); }
+.status-box.status-error{ background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+
+/* Winlink Single-File Viewer Banner & Locked Fields */
+.viewer-banner {
+    background: var(--info-bg);
+    border: 2px solid var(--info);
+    color: var(--info);
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    margin: 12px 0;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.viewer-banner .banner-text { display: flex; align-items: center; gap: 8px; }
+
+input.locked-field, textarea.locked-field, select.locked-field {
+    background-color: var(--surface) !important;
+    color: var(--text-primary);
+    cursor: not-allowed;
+    border-color: var(--border);
+}
+
+.email-subject-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px; margin-bottom: 12px;
+    background: var(--eu-blue-light); border: 1px solid var(--border);
+    border-radius: var(--radius); font-size: 0.85rem; flex-wrap: wrap;
+}
+.email-subject-label { font-weight: 700; color: var(--eu-blue); white-space: nowrap; }
+.email-subject-text {
+    font-family: 'Courier New', monospace; font-size: 0.82rem; font-weight: 700;
+    color: var(--text-primary); flex: 1; min-width: 0; word-break: break-all;
+}
+
+.instructions-card {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--eu-blue);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 0.85rem;
+}
+.instructions-card h3 { font-size: 0.92rem; color: var(--eu-blue); margin-bottom: 8px; }
+.instructions-card ol { margin-left: 20px; line-height: 1.6; }
+.instructions-card li { margin-bottom: 4px; }
+
+code {
+    background: var(--eu-blue-light);
+    padding: 1px 5px;
+    border-radius: var(--radius-sm);
+    font-family: 'Courier New', monospace;
+    font-size: 0.84em;
+    color: var(--eu-blue-dark);
+}
+
+.purpose-bar {
+    background: var(--eu-blue-light); border: 1px solid var(--border); border-top: none;
+    padding: 10px 16px; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.5;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* ============================================================================
+   SECTION 6: PRINT STYLES (A4 Portrait — European Standard, Clean Blank Fields)
+   ============================================================================ */
+@media print {
+    @page { size: A4 portrait; margin: 12mm 14mm; }
+
+    body { background: white; padding: 0; font-size: 10pt; color: #000; line-height: 1.35; }
+    .container { max-width: 100%; }
+
+    header {
+        background: #003399 !important;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        color: white !important; border-radius: 0; padding: 9px 14px;
+        border-bottom: 3px solid #FFCC00 !important;
+    }
+    .header-badge { display: none; }
+    header h1 { font-size: 12pt; }
+    header .subtitle { font-size: 8pt; color: #E8EEF7 !important; }
+
+    /* Hide non-report chrome and interactive buttons on paper */
+    .top-nav-bar, .export-section, .import-section, .instructions-card,
+    .btn-row, .btn, .input-action button, .no-print, .viewer-banner, #coord-status {
+        display: none !important;
+    }
+
+    section {
+        box-shadow: none !important; border: 1px solid #888 !important;
+        border-top: none !important; border-radius: 0; padding: 7px 10px;
+        break-inside: avoid;
+    }
+    section:first-of-type, section.first { border-top: 1px solid #888 !important; }
+
+    h2 { font-size: 8.5pt; padding-bottom: 3px; margin-bottom: 7px; border-bottom-width: 1px; color: #003399; }
+    h2::before { display: none; }
+    label { font-size: 7.5pt; margin-bottom: 2px; }
+    input, select, textarea {
+        padding: 3px 5px; font-size: 10pt;
+        min-height: 18px; border: 1px solid #888 !important; border-radius: 2px;
+        box-shadow: none !important; background: #FFF !important;
+    }
+    textarea { overflow: hidden; resize: none; }
+
+    /* Suppress placeholder sample text & empty browser date/time masks on paper
+       (paired with beforeprint/afterprint JS handler below for full browser coverage) */
+    input::placeholder, textarea::placeholder,
+    input::-webkit-input-placeholder, textarea::-webkit-input-placeholder {
+        color: transparent !important; opacity: 0 !important;
+    }
+    input.print-empty-dt, input.print-empty-dt::-webkit-datetime-edit {
+        color: transparent !important;
+    }
+
+    .field-group { margin-bottom: 5px; }
+    .grid-2, .grid-3, .grid-4, .grid-2-1 { gap: 6px; }
+    .purpose-bar { font-size: 7pt; padding: 5px 10px; border-top: none; border-radius: 0; }
+}
+    </style>
+</head>
+<body>
+<div class="container">
+<form id="de-template-form"
+      method="post"
+      action="http://{FormServer}:{FormPort}"
+      enctype="multipart/form-data"
+      onsubmit="return prepareWinlinkSubmission();">
+
+    <!-- Winlink Express submission & single-file viewer injection fields -->
+    <input type="hidden" name="attached_file" id="winlink-attached-file" value="stationskapazitaeten.json">
+    <textarea name="attached_text" id="winlink-attached-text" hidden>{var attached_text}</textarea>
+    <textarea name="Msg" id="winlink-message-body" hidden>{var Msg}</textarea>
+    <textarea name="Message" id="winlink-message" hidden>{var Message}</textarea>
+    <textarea name="parseme" id="parseme" hidden>{var parseme}</textarea>
+    <input type="hidden" name="Subjectline" id="winlink-subject">
+
+    <!-- Winlink Express PC / Station Position Injection Tags -->
+    <input type="hidden" id="wl-gps-signed" value="{GPS_SIGNED_DECIMAL}">
+    <input type="hidden" id="wl-lat" value="{Latitude}">
+    <input type="hidden" id="wl-lon" value="{Longitude}">
+    <input type="hidden" id="wl-grid" value="{GridSquare}">
+
+<!-- ============================================================================
+   HEADER (EU Color Scheme · laxnortheast-eu-design-01)
+   ============================================================================ -->
+<header>
+    <div class="header-badge" data-i18n="header_badge">EU · Bevölkerungsschutz &amp; Notfunk</div>
+    <h1 data-i18n="meta_title">Stationskapazitäten & Behördenanbindung</h1>
+    <div class="subtitle" data-i18n="meta_subtitle">Erfassung lokaler & regionaler Übertragungswege sowie direkter Kooperationspartner (Liaison)</div>
+    <div class="top-nav-bar no-print">
+        <select id="lang-select" class="top-nav-btn" aria-label="Sprache / Language" onchange="changeLanguage(this.value)">
+            <option value="de">🌐 Deutsch</option>
+            <option value="en">🌐 English</option>
+        </select>
+        <button class="top-nav-btn" type="button" onclick="window.print()" data-i18n="nav_print">🖨️ Drucken</button>
+    </div>
+</header>
+
+<!-- Viewer mode notice banner (shown automatically when Winlink injects received JSON) -->
+<div id="viewer-banner" class="viewer-banner" style="display:none;">
+    <div class="banner-text">
+        <span class="banner-icon">📩</span>
+        <span id="banner-msg" data-i18n="viewer_locked">Empfangene Winlink-Meldung (Schreibgeschützt)</span>
+    </div>
+    <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-lock" onclick="toggleFormLock()" data-i18n="btn_unlock">🔓 Felder entsperren</button>
+</div>
+
+<!-- ============================================================================
+   FORM DATA SECTIONS
+   ============================================================================ -->
+<section id="profile" class="first">
+  <h2 data-i18n="sec_profile">1. Stationsprofil &amp; Notstrom-Autarkie</h2>
+  <div class="grid-2">
+    <div class="field-group">
+      <label for="station-type" data-i18n="lbl_station_type">Stationstyp</label>
+      <select id="station-type">
+        <option value="home" data-i18n="opt_st_home">Feststation (Home)</option>
+        <option value="portable" data-i18n="opt_st_portable">Portabel / Feldeinsatz (Go-Kit)</option>
+        <option value="mobile" data-i18n="opt_st_mobile">Mobilstation (KFZ)</option>
+        <option value="shelter" data-i18n="opt_st_shelter">Feste Notfunkstelle in Behörde / Krankenhaus</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="readiness" data-i18n="lbl_readiness">Aktueller Einsatzstatus</label>
+      <select id="readiness" onchange="updateEmailSubject()">
+        <option value="qrv" data-i18n="opt_rdy_qrv">Sofort einsatzbereit (QRV)</option>
+        <option value="conditional" data-i18n="opt_rdy_cond">Bedingt einsatzbereit (Aufbauzeit erforderlich)</option>
+        <option value="swl" data-i18n="opt_rdy_swl">Nur Empfang / Hörbereitschaft (SWL)</option>
+        <option value="unavailable" data-i18n="opt_rdy_off">Derzeit nicht verfügbar</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid-3" style="margin-top:14px;">
+    <div class="field-group">
+      <label for="power-source" data-i18n="lbl_power_source">Primäre Notstromversorgung</label>
+      <select id="power-source">
+        <option value="battery" data-i18n="opt_pwr_battery">Akku / LiFePO4</option>
+        <option value="solar" data-i18n="opt_pwr_solar">Solar + Akku (Autark)</option>
+        <option value="generator" data-i18n="opt_pwr_gen">Notstromaggregat / Generator + Akku</option>
+        <option value="mains_only" data-i18n="opt_pwr_mains">Nur Netzstrom (keine USV / kein Akku)</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="autonomy-hours" data-i18n="lbl_autonomy_h">Autarkie / Überbrückungszeit (Stunden)</label>
+      <input type="text" inputmode="decimal" autocomplete="off" id="autonomy-hours" placeholder="z. B. 24">
+    </div>
+    <div class="field-group">
+      <label for="battery-wh" data-i18n="lbl_battery_wh">Akkukapazität (Wh, optional)</label>
+      <input type="text" inputmode="decimal" autocomplete="off" id="battery-wh" placeholder="z. B. 600">
+    </div>
+  </div>
+</section>
+
+<section id="modes">
+  <h2 data-i18n="sec_modes">2. Kommunikations- &amp; Datenkapazitäten</h2>
+  <div class="sub-label" data-i18n="sub_local">Lokaler Verkehr (VHF / UHF / Nahbereich)</div>
+  <div class="checklist-grid">
+    <label><input type="checkbox" name="cap_local" value="vhf_uhf_fm"><span data-i18n="mod_vhf_uhf_fm">2m / 70cm Sprechfunk (FM Simplex &amp; Relais)</span></label>
+    <label><input type="checkbox" name="cap_local" value="digital_voice"><span data-i18n="mod_dv">Digitaler Sprechfunk (DMR / D-STAR / C4FM)</span></label>
+    <label><input type="checkbox" name="cap_local" value="vara_fm"><span data-i18n="mod_vara_fm">VARA FM (1200 / 9600 Bd) / VARA Chat</span></label>
+    <label><input type="checkbox" name="cap_local" value="packet_ax25"><span data-i18n="mod_packet">Packet Radio (AX.25 / 1200 / 9600 Bd)</span></label>
+    <label><input type="checkbox" name="cap_local" value="aprs"><span data-i18n="mod_aprs">APRS (Positions- &amp; Kurznachrichten / Digipeater / iGate)</span></label>
+    <label><input type="checkbox" name="cap_local" value="mesh_lora"><span data-i18n="mod_mesh">Lokales Datennetz (AREDN / Meshtastic / LoRa)</span></label>
+  </div>
+
+  <div class="sub-label" data-i18n="sub_regional">Regionaler &amp; Überregionaler Verkehr (HF / NVIS / Backhaul)</div>
+  <div class="checklist-grid">
+    <label><input type="checkbox" name="cap_regional" value="hf_ssb"><span data-i18n="mod_hf_ssb">Kurzwelle Sprechfunk (SSB – NVIS 80m/40m &amp; DX)</span></label>
+    <label><input type="checkbox" name="cap_regional" value="winlink_pactor"><span data-i18n="mod_wl_pactor">Winlink PACTOR (P3 / P4)</span></label>
+    <label><input type="checkbox" name="cap_regional" value="winlink_vara_hf"><span data-i18n="mod_wl_vara_hf">Winlink VARA HF / Mercury</span></label>
+    <label><input type="checkbox" name="cap_regional" value="winlink_rms"><span data-i18n="mod_wl_rms">Winlink RMS-Gateway-Betreiber (HF / VHF / UHF)</span></label>
+    <label><input type="checkbox" name="cap_regional" value="js8call_weak"><span data-i18n="mod_js8">JS8Call / Olivia / FT8 (Weak-Signal-Textverkehr)</span></label>
+    <label><input type="checkbox" name="cap_regional" value="sat_backhaul"><span data-i18n="mod_sat">Satelliten-Backhaul (QO-100 / Starlink)</span></label>
+  </div>
+
+  <div class="field-group" style="margin-top:14px;">
+    <label for="working-freqs" data-i18n="lbl_freqs">Primäre Arbeitsfrequenzen / Gateways / Relais</label>
+    <input type="text" id="working-freqs" placeholder="z. B. 145.500 MHz FM, DB0XXX-10 VARA FM, 7.085 MHz LSB, PACTOR / VARA HF / Mercury">
+  </div>
+</section>
+
+<section id="liaison">
+  <h2 data-i18n="sec_liaison">3. Direkte Anbindung &amp; Kooperationspartner (Liaison)</h2>
+  <p class="section-note" data-i18n="note_liaison">Mit welchen Stellen besteht direkter Kontakt oder eine offizielle Einbindung?</p>
+
+  <div class="sub-label" data-i18n="sub_bos">Behörden &amp; Einsatzorganisationen (BOS)</div>
+  <div class="checklist-grid">
+    <label><input type="checkbox" name="cap_liaison" value="fire"><span data-i18n="lia_fire">Feuerwehr</span></label>
+    <label><input type="checkbox" name="cap_liaison" value="police"><span data-i18n="lia_police">Polizei</span></label>
+    <label><input type="checkbox" name="cap_liaison" value="ems"><span data-i18n="lia_ems">Rettungsdienst (DRK, ÖRK, ASB, JUH,...)</span></label>
+    <label><input type="checkbox" name="cap_liaison" value="thw_civil_prot"><span data-i18n="lia_thw">THW / Katastrophenschutz-Einheit</span></label>
+    <label><input type="checkbox" name="cap_liaison" value="eoc_municipality"><span data-i18n="lia_eoc">Leitstelle / Krisenstab / Kommune (EOC)</span></label>
+  </div>
+
+  <div class="sub-label" data-i18n="sub_ngo">Hilfsorganisationen, Gesundheit &amp; Zivilgesellschaft</div>
+  <div class="checklist-grid">
+    <label><input type="checkbox" name="cap_liaison" value="hospital"><span data-i18n="lia_hospital">Krankenhaus / Klinik / Pflegeeinrichtung</span></label>
+    <label><input type="checkbox" name="cap_liaison" value="ngo_welfare"><span data-i18n="lia_ngo">Sonstige NGO / Wohlfahrtsverband</span></label>
+    <label><input type="checkbox" name="cap_liaison" value="neighborhood"><span data-i18n="lia_neighborhood">Nachbarschaftshilfe / Bürger-Notfalltreffpunkt</span></label>
+    <label><input type="checkbox" name="cap_liaison" value="kritis_utilities"><span data-i18n="lia_kritis">Kritische Infrastruktur / Versorger (Strom, Wasser)</span></label>
+  </div>
+
+  <div class="grid-2" style="margin-top:14px;">
+    <div class="field-group">
+      <label for="liaison-mode" data-i18n="lbl_liaison_mode">Art der Anbindung (Verlässlichkeit der Schnittstelle)</label>
+      <select id="liaison-mode">
+        <option value="onsite" data-i18n="opt_lm_onsite">Direkt vor Ort eingesetzt (Funker im Gebäude / Einsatzabschnitt)</option>
+        <option value="dual_hat" data-i18n="opt_lm_dual">Doppelfunktion (Operator ist selbst Mitglied / Mitarbeiter der Stelle)</option>
+        <option value="indirect" data-i18n="opt_lm_indirect">Indirekt (Kontakt über Telefon, lokalen Melder oder eigenen BOS-Funk)</option>
+        <option value="none" data-i18n="opt_lm_none">Keine direkte Anbindung / allgemeine Notfunkstation</option>
+        <option value="simulated" data-i18n="opt_lm_sim">Nur Übungsannahme (Simulierte Anbindung für diese Übung)</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="partner-names" data-i18n="lbl_partner_names">Konkrete Partnerstellen / Einheiten (z. B. FF Musterstadt, DRK KV, Huntington Hospital)</label>
+      <input type="text" id="partner-names">
+    </div>
+  </div>
+</section>
+
+<section id="staff">
+  <h2 data-i18n="sec_staff">4. Besetzung &amp; Zusatzfähigkeiten</h2>
+  <div class="grid-2">
+    <div class="field-group">
+      <label for="op-count" data-i18n="lbl_op_count">Anzahl Operatoren an der Station</label>
+      <select id="op-count">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3+">3+</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label data-i18n="lbl_langs">Betriebssprachen</label>
+      <div class="checklist-grid" style="margin-top:0;">
+        <label><input type="checkbox" name="cap_lang" value="de" checked><span data-i18n="lang_de">Deutsch</span></label>
+        <label><input type="checkbox" name="cap_lang" value="en" checked><span data-i18n="lang_en">Englisch</span></label>
+        <label><input type="checkbox" name="cap_lang" value="es"><span data-i18n="lang_es">Spanisch</span></label>
+        <label><input type="checkbox" name="cap_lang" value="other"><span data-i18n="lang_other">Sonstige</span></label>
+      </div>
+    </div>
+  </div>
+  <div class="field-group" style="margin-top:14px;">
+    <label for="cap-notes" data-i18n="lbl_notes">Besondere Fähigkeiten, Antennen &amp; logistische Reserven</label>
+    <textarea id="cap-notes" rows="3" placeholder="z. B. NVIS-Dipol für 80m/40m, mobiler Crossband-Repeater, zweiter Funkkoffer für Krankenhaus-Anbindung abkömmlich"></textarea>
+  </div>
+</section>
+
+<!-- ============================================================================
+   FORM ORIGINATOR / COMPLETED BY SECTION (Local Time — Agency & User Standard)
+   ============================================================================ -->
+<section id="originator" class="originator-section">
+    <h2 data-i18n="sec_originator">Ersteller / Ausgefüllt von (Ortszeit)</h2>
+    <p class="section-note" data-i18n="note_originator">Angaben zur Person oder Stelle, die dieses Formular ausgefüllt hat – Datum &amp; Uhrzeit in Ortszeit (Behörden-/Einsatzstandard).</p>
+    <div class="grid-2">
+        <div class="field-group">
+            <label for="originator-name" data-i18n="lbl_orig_name">Ausgefüllt von (Name / Funktion / Stelle)</label>
+            <input type="text" id="originator-name" placeholder="z. B. M. Mustermann, Einsatzleitung" data-i18n-placeholder="ph_orig_name" autocomplete="name">
+        </div>
+        <div class="field-group">
+            <label for="originator-phone" data-i18n="lbl_orig_phone">Direkte Telefonnummer / Durchwahl</label>
+            <input type="tel" id="originator-phone" placeholder="z. B. +49 30 123456-78" data-i18n-placeholder="ph_orig_phone" autocomplete="tel">
+        </div>
+    </div>
+    <div class="field-group" style="margin-top:14px;">
+        <label for="local-datetime" data-i18n="lbl_local_dt">Erstellungsdatum &amp; -uhrzeit (Ortszeit)</label>
+        <div class="dt-picker-row">
+            <input type="datetime-local" id="local-datetime" oninput="onLocalTimeEdited()" onchange="onLocalTimeEdited()">
+            <span class="tz-pill local" id="local-tz-pill">Lokal</span>
+            <button class="btn btn-gold btn-sm no-print" type="button" onclick="setLocalDateTime()" data-i18n="btn_now_local">⏱ Jetzt (Lokal)</button>
+        </div>
+        <div id="local-time-xcheck" class="time-xcheck no-print" aria-live="polite"></div>
+    </div>
+</section>
+
+<!-- ============================================================================
+   RADIO OPERATOR & COORDINATES SECTION (GPS · PC Location · USB-GPS · Address)
+   ============================================================================ -->
+<section id="operator" class="operator-section">
+    <h2 data-i18n="sec_operator">Funkamateur- &amp; Standortinformationen</h2>
+    <div class="grid-2">
+        <div class="field-group">
+            <label for="callsign" class="required" data-i18n="lbl_callsign">Rufzeichen</label>
+            <input type="text" id="callsign" placeholder="z. B. DL1ABC" data-i18n-placeholder="ph_callsign" autocomplete="off" oninput="this.value=this.value.toUpperCase(); onFormChange();">
+        </div>
+        <div class="field-group">
+            <label for="operator-name" data-i18n="lbl_opname">Name</label>
+            <input type="text" id="operator-name" placeholder="Vor- und Nachname" data-i18n-placeholder="ph_opname" autocomplete="name">
+        </div>
+    </div>
+    <div class="field-group">
+        <label for="operator-location" data-i18n="lbl_location">Standort / Adresse</label>
+        <div class="input-action">
+            <input type="text" id="operator-location" placeholder="z. B. Musterstraße 1, 10115 Berlin" data-i18n-placeholder="ph_location" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupCoordinates();}">
+            <button class="btn btn-secondary btn-sm" type="button" onclick="lookupCoordinates()" data-i18n="btn_addr_coords">📍 Adresse suchen</button>
+        </div>
+    </div>
+    <div class="field-group">
+        <label for="utc-datetime" data-i18n="lbl_utc">Funk- / Sendezeitstempel (UTC)</label>
+        <div class="dt-picker-row">
+            <input type="datetime-local" id="utc-datetime" oninput="onUtcTimeEdited()" onchange="onUtcTimeEdited()">
+            <span class="tz-pill utc">UTC / Z</span>
+            <button class="btn btn-primary btn-sm no-print" type="button" onclick="setUTC(new Date(), false)" data-i18n="btn_update_utc">⏱ Jetzt (UTC)</button>
+        </div>
+        <div id="utc-time-xcheck" class="time-xcheck no-print" aria-live="polite"></div>
+    </div>
+    <div class="grid-3">
+        <div class="field-group">
+            <label for="latitude" data-i18n="lbl_lat">Breitengrad (Dezimalgrad)</label>
+            <input type="text" id="latitude" inputmode="decimal" autocomplete="off"
+                   placeholder="z. B. 52.520008" data-i18n-placeholder="ph_lat"
+                   oninput="handleCoordInput()" onblur="handleCoordBlur('latitude')">
+        </div>
+        <div class="field-group">
+            <label for="longitude" data-i18n="lbl_lon">Längengrad (Dezimalgrad)</label>
+            <input type="text" id="longitude" inputmode="decimal" autocomplete="off"
+                   placeholder="z. B. 13.404954" data-i18n-placeholder="ph_lon"
+                   oninput="handleCoordInput()" onblur="handleCoordBlur('longitude')">
+        </div>
+        <div class="field-group">
+            <label for="grid-locator" data-i18n="lbl_locator">Maidenhead-Locator (Grid)</label>
+            <input type="text" id="grid-locator" autocomplete="off" style="text-transform:uppercase;"
+                   placeholder="z. B. JO62qm" oninput="this.value=this.value.toUpperCase();">
+        </div>
+    </div>
+    <p class="helper-text" data-i18n="coord_hint">Format: WGS84 Dezimalgrad (Punkt oder Komma erlaubt, z. B. 52,520008 → 52.520008). Kein Grad/Minuten/Sekunden (DMS).</p>
+    <div class="btn-row">
+        <button class="btn btn-primary btn-sm" type="button" onclick="getGPS()" data-i18n="btn_gps">📡 GPS abrufen</button>
+        <button class="btn btn-secondary btn-sm" type="button" onclick="getPCLocation()" data-i18n="btn_pc_loc">💻 PC-Standort</button>
+        <button class="btn btn-secondary btn-sm hidden" type="button" id="btn-usb-gps" onclick="getUsbGPS()" data-i18n="btn_usb_gps">🔌 USB-GPS (NMEA)</button>
+        <button class="btn btn-secondary btn-sm" type="button" onclick="checkOSM()" data-i18n="btn_verify_map">🗺 Auf Karte prüfen</button>
+    </div>
+    <div id="coord-status" class="status-box" role="status" aria-live="polite"></div>
+</section>
+
+<!-- ============================================================================
+   EXPORT & WINLINK SUBMISSION SECTION
+   ============================================================================ -->
+<section id="export" class="export-section">
+    <h2 data-i18n="sec_export">Meldung exportieren &amp; senden</h2>
+    <div class="email-subject-bar">
+        <span class="email-subject-label" data-i18n="lbl_subject">Vorgeschlagener Betreff:</span>
+        <span id="email-subject" class="email-subject-text">...</span>
+        <button class="btn btn-secondary btn-xs" type="button" id="copy-subject-btn" onclick="copyEmailSubject()" data-i18n="btn_copy">📋 Kopieren</button>
+    </div>
+    <div class="btn-row">
+        <button class="btn btn-secondary" type="button" onclick="downloadJSON()" data-i18n="btn_save_json">💾 JSON speichern</button>
+        <input class="btn btn-primary" type="submit" name="Submit" value="Winlink" id="winlink-submit">
+        <button class="btn btn-gold" type="button" onclick="window.print()" data-i18n="btn_print">🖨 Formular drucken</button>
+    </div>
+    <div class="instructions-card no-print">
+        <h3 data-i18n="inst_title">✉️ Anleitung für die Übermittlung (Winlink Express &amp; E-Mail)</h3>
+        <ol>
+            <li data-i18n="inst1"><strong>Direkt in Winlink Express:</strong> Klicken Sie auf <strong>Winlink</strong> – Betreff und JSON-Anhang werden automatisch übernommen.</li>
+            <li data-i18n="inst2"><strong>Standalone im Browser:</strong> Speichern Sie die JSON-Datei über <strong>💾 JSON speichern</strong>.</li>
+            <li data-i18n="inst3">Öffnen Sie <strong>Winlink Express</strong> (oder Ihr E-Mail-Programm) und erstellen Sie eine neue Nachricht an die von der Übungsleitung vorgegebene Adresse.</li>
+            <li data-i18n="inst4"><strong>Betreff (Subject):</strong> Übernehmen Sie den oben angegebenen Betreff (Button 📋).</li>
+            <li data-i18n="inst5"><strong>Anhang:</strong> Fügen Sie die gespeicherte JSON-Datei als Anhang hinzu und senden Sie die Nachricht.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- ============================================================================
+   IMPORT DATA SECTION (JSON)
+   ============================================================================ -->
+<section id="import" class="import-section">
+    <h2 data-i18n="sec_import">Daten importieren</h2>
+    <div class="btn-row">
+        <button class="btn btn-secondary" type="button" onclick="document.getElementById('json-upload').click()" data-i18n="btn_load_json">📂 JSON-Datei laden</button>
+        <input type="file" id="json-upload" accept=".json,application/json" style="display:none" onchange="loadJSONFile(event)">
+    </div>
+    <p class="helper-text" data-i18n="import_hint">Beim Importieren werden die aktuellen Formularwerte überschrieben.</p>
+</section>
+
+<!-- ============================================================================
+   FOOTER (Form Metadata & Design System Version)
+   ============================================================================ -->
+<footer class="purpose-bar">
+    <div>
+        <strong data-i18n="ft_form_lbl">Formular:</strong> <code>station-capabilities</code> &nbsp;|&nbsp;
+        <strong data-i18n="ft_ver_lbl">Version:</strong> <code>v3</code> &nbsp;|&nbsp;
+        <strong data-i18n="ft_ds_lbl">Design System:</strong> laxnortheast-eu-design-01 &nbsp;|&nbsp;
+        <strong data-i18n="ft_upd_lbl">Stand:</strong> 2026-12-01
+    </div>
+    <div style="margin-top:4px; font-size:0.72rem;" data-i18n="num_source"></div>
+</footer>
+
+</form>
+</div>
+<script>
+const FORM_ID      = "station-capabilities";
+const FORM_PREFIX  = "stationskapazitaeten";
+const FORM_VERSION = '1.0';
+const SPEC_VERSION = 'laxnortheast-eu-design-01';
+const UTC_FIELD    = 'utc-datetime';
+const LOC_FIELD    = 'operator-location';
+const CS_FIELD     = 'callsign';
+
+const I18N = {"de":{"meta_title":"Stationskapazitäten & Behördenanbindung","meta_subtitle":"Erfassung lokaler & regionaler Übertragungswege sowie direkter Kooperationspartner (Liaison)","nav_print":"🖨️ Drucken","sec_operator":"Funkamateur- & Standortinformationen","lbl_callsign":"Rufzeichen","lbl_opname":"Name(n) der Operatoren","lbl_location":"Standort / Adresse","btn_coords":"Koordinaten abrufen","lbl_utc":"Funk- / Sendezeitstempel (UTC)","btn_update_utc":"⏱ Jetzt (UTC)","lbl_lat":"Breitengrad (Dezimalgrad)","lbl_lon":"Längengrad (Dezimalgrad)","lbl_locator":"Maidenhead-Locator (Grid)","btn_verify_map":"🗺 Auf Karte prüfen","geo_enter_address":"⚠️ Bitte Adresse eingeben.","geo_searching":"⏳ Koordinaten werden abgerufen...","geo_not_found":"⚠️ Keine Koordinaten für diese Adresse gefunden.","geo_error":"⚠️ Adresssuche fehlgeschlagen (keine Internetverbindung oder Dienst nicht erreichbar).","sec_profile":"1. Stationsprofil & Notstrom-Autarkie","lbl_station_type":"Stationstyp","opt_st_home":"Feststation (Home)","opt_st_portable":"Portabel / Feldeinsatz (Go-Kit)","opt_st_mobile":"Mobilstation (KFZ)","opt_st_shelter":"Feste Notfunkstelle in Behörde / Krankenhaus","lbl_readiness":"Aktueller Einsatzstatus","opt_rdy_qrv":"Sofort einsatzbereit (QRV)","opt_rdy_cond":"Bedingt einsatzbereit (Aufbauzeit erforderlich)","opt_rdy_swl":"Nur Empfang / Hörbereitschaft (SWL)","opt_rdy_off":"Derzeit nicht verfügbar","lbl_power_source":"Primäre Notstromversorgung","opt_pwr_mains":"Nur Netzstrom (keine USV / kein Akku)","opt_pwr_battery":"Akku / LiFePO4","opt_pwr_solar":"Solar + Akku (Autark)","opt_pwr_gen":"Notstromaggregat / Generator + Akku","lbl_autonomy_h":"Autarkie / Überbrückungszeit (Stunden)","lbl_battery_wh":"Akkukapazität (Wh, optional)","sec_modes":"2. Kommunikations- & Datenkapazitäten","sub_local":"Lokaler Verkehr (VHF / UHF / Nahbereich)","mod_vhf_uhf_fm":"2m / 70cm Sprechfunk (FM Simplex & Relais)","mod_dv":"Digitaler Sprechfunk (DMR / D-STAR / C4FM)","mod_vara_fm":"VARA FM (1200 / 9600 Bd) / VARA Chat","mod_packet":"Packet Radio (AX.25 / 1200 / 9600 Bd)","mod_aprs":"APRS (Positions- & Kurznachrichten / Digipeater / iGate)","mod_mesh":"Lokales Datennetz (AREDN / Meshtastic / LoRa)","sub_regional":"Regionaler & Überregionaler Verkehr (HF / NVIS / Backhaul)","mod_hf_ssb":"Kurzwelle Sprechfunk (SSB – NVIS 80m/40m & DX)","mod_wl_pactor":"Winlink PACTOR (P3 / P4)","mod_wl_vara_hf":"Winlink VARA HF / Mercury","mod_wl_rms":"Winlink RMS-Gateway-Betreiber (HF / VHF / UHF)","mod_js8":"JS8Call / Olivia / FT8 (Weak-Signal-Textverkehr)","mod_sat":"Satelliten-Backhaul (QO-100 / Starlink)","lbl_freqs":"Primäre Arbeitsfrequenzen / Gateways / Relais","sec_liaison":"3. Direkte Anbindung & Kooperationspartner (Liaison)","note_liaison":"Mit welchen Stellen besteht direkter Kontakt oder eine offizielle Einbindung?","sub_bos":"Behörden & Einsatzorganisationen (BOS)","lia_fire":"Feuerwehr","lia_police":"Polizei","lia_ems":"Rettungsdienst (DRK, ÖRK, ASB, JUH,...)","lia_thw":"THW / Katastrophenschutz-Einheit","lia_eoc":"Leitstelle / Krisenstab / Kommune (EOC)","sub_ngo":"Hilfsorganisationen, Gesundheit & Zivilgesellschaft","lia_hospital":"Krankenhaus / Klinik / Pflegeeinrichtung","lia_ngo":"Sonstige NGO / Wohlfahrtsverband","lia_neighborhood":"Nachbarschaftshilfe / Bürger-Notfalltreffpunkt","lia_kritis":"Kritische Infrastruktur / Versorger (Strom, Wasser)","lbl_liaison_mode":"Art der Anbindung (Verlässlichkeit der Schnittstelle)","opt_lm_onsite":"Direkt vor Ort eingesetzt (Funker im Gebäude / Einsatzabschnitt)","opt_lm_dual":"Doppelfunktion (Operator ist selbst Mitglied / Mitarbeiter der Stelle)","opt_lm_indirect":"Indirekt (Kontakt über Telefon, lokalen Melder oder eigenen BOS-Funk)","opt_lm_none":"Keine direkte Anbindung / allgemeine Notfunkstation","opt_lm_sim":"Nur Übungsannahme (Simulierte Anbindung für diese Übung)","lbl_partner_names":"Konkrete Partnerstellen / Einheiten (z. B. FF Musterstadt, DRK KV, Huntington Hospital)","sec_staff":"4. Besetzung & Zusatzfähigkeiten","lbl_op_count":"Anzahl Operatoren an der Station","lbl_langs":"Betriebssprachen","lang_de":"Deutsch","lang_en":"Englisch","lang_es":"Spanisch","lang_other":"Sonstige","lbl_notes":"Besondere Fähigkeiten, Antennen & logistische Reserven","sec_export":"Meldung exportieren & senden","lbl_subject":"Vorgeschlagener Betreff:","email_subject_prefix":"Stationskapazitäten – Meldung von","btn_copy":"📋 Kopieren","btn_json":"📥 JSON herunterladen","btn_load_json":"📂 JSON-Datei laden","inst_title":"✉️ Anleitung für die Übermittlung (Winlink Express & E-Mail)","inst1":"<strong>Direkt in Winlink Express:</strong> Klicken Sie auf <strong>Winlink</strong> – Betreff und JSON-Anhang werden automatisch übernommen.","inst2":"<strong>Standalone im Browser:</strong> Speichern Sie die JSON-Datei über <strong>💾 JSON speichern</strong>.","inst3":"Öffnen Sie <strong>Winlink Express</strong> (oder Ihr E-Mail-Programm) und erstellen Sie eine neue Nachricht an die von der Übungsleitung vorgegebene Adresse.","inst4":"<strong>Betreff (Subject):</strong> Übernehmen Sie den oben angegebenen Betreff (Button 📋).","inst5":"<strong>Anhang:</strong> Fügen Sie die gespeicherte JSON-Datei als Anhang hinzu und senden Sie die Nachricht.","inst6":"Senden Sie die Nachricht über den gewünschten Übertragungsweg.","req_callsign":"Bitte geben Sie Ihr Rufzeichen ein.","json_invalid":"⚠️ Ungültige oder beschädigte JSON-Datei.","num_source":"Standardisiertes Stations- und Schnittstellen-Meldeblatt für den grenzüberschreitenden Amateurfunk-Notfunkbetrieb (LAXNORTHEAST · WLNET-OE). Kompatibel mit JSON-Datenauswertung und Lagekarten-Visualisierung.","header_badge":"EU · Bevölkerungsschutz & Notfunk","viewer_locked":"Empfangene Winlink-Meldung (Schreibgeschützt)","viewer_unlocked":"Formular entsperrt (Bearbeitungsmodus)","btn_unlock":"🔓 Felder entsperren","btn_relock":"🔒 Felder sperren","ph_callsign":"z. B. DL1ABC","ph_opname":"Vor- und Nachname","ph_location":"z. B. Musterstraße 1, 10115 Berlin","btn_addr_coords":"📍 Adresse suchen","ph_lat":"z. B. 52.520008","ph_lon":"z. B. 13.404954","coord_hint":"Format: WGS84 Dezimalgrad (Punkt oder Komma erlaubt, z. B. 52,520008 → 52.520008). Kein Grad/Minuten/Sekunden (DMS).","btn_gps":"📡 GPS abrufen","btn_pc_loc":"💻 PC-Standort","btn_usb_gps":"🔌 USB-GPS (NMEA)","btn_copied":"✓ Kopiert","btn_save_json":"💾 JSON speichern","btn_print":"🖨 Formular drucken","sec_import":"Daten importieren","import_hint":"Beim Importieren werden die aktuellen Formularwerte überschrieben.","geo_enter_addr":"⚠️ Bitte zuerst eine Adresse oder einen Ort eingeben.","gps_unsupported":"⚠️ Geolocation wird von diesem Browser nicht unterstützt.","gps_acquiring":"⏳ GPS-Signal (hohe Genauigkeit) wird ermittelt...","gps_ok":"✓ GPS-Position übernommen","gps_error":"⚠️ GPS-Abruf fehlgeschlagen:","pc_searching":"⏳ PC-Standort wird ermittelt (Winlink / Betriebssystem / Netzwerk)...","pc_wl_gps_ok":"✓ Koordinaten aus Winlink Express (PC/GPS) übernommen","pc_wl_grid_ok":"✓ Koordinaten aus Winlink-Locator (Grid) berechnet – bitte auf Karte prüfen","pc_os_ok":"✓ PC-Standort (Betriebssystem / WLAN) übernommen","pc_ip_warn":"⚠️ Ungefährer PC-Standort über IP-Adresse ermittelt (Stadt-/Provider-Genauigkeit). Bitte unbedingt auf der Karte prüfen!","pc_failed":"⚠️ PC-Standort konnte nicht ermittelt werden. Bitte Standortdienste aktivieren, Adresse suchen oder Dezimalgrad manuell eingeben.","usb_unsupported":"⚠️ Web Serial (USB-GPS) wird nur in Chrome/Edge unterstützt.","usb_reading":"⏳ Warte auf gültigen NMEA-Fix vom USB-GPS...","usb_ok":"✓ USB-GPS (NMEA) Position übernommen","usb_error":"⚠️ USB-GPS Fehler:","coord_ok":"✓ Koordinaten gültig (Dezimalgrad WGS84)","coord_comma_ok":"✓ Komma in Punkt umgewandelt (Dezimalgrad WGS84)","coord_low_prec":"Hinweis: Wenige Nachkommastellen – geringe Ortsgenauigkeit.","coord_null_island":"⚠️ Hinweis: Koordinaten (0, 0) liegen im Atlantik („Null Island“). Bitte prüfen.","coord_err_dms":"Ungültiges Format: Bitte Dezimalgrad (z. B. 52.520008) statt Grad/Minuten/Sekunden (DMS) eingeben.","coord_err_hemi":"Bitte Vorzeichen (+/-) statt Buchstaben (N/S/E/W/O) verwenden (Süd/West = negativ).","coord_err_multi":"Ungültige Zahl: Nur ein Dezimalzeichen (. oder ,) und ein Wert pro Feld erlaubt.","coord_err_nan":"Ungültige Koordinate: Bitte eine gültige Dezimalgrad-Zahl eingeben (z. B. 52.520008).","coord_err_lat_range":"Breitengrad muss zwischen -90 und +90 liegen.","coord_err_lon_range":"Längengrad muss zwischen -180 und +180 liegen.","coord_err_pair":"Bitte sowohl Breitengrad als auch Längengrad angeben.","coord_err_empty_map":"Bitte zuerst gültige Koordinaten eingeben oder abrufen.","ft_form_lbl":"Formular:","ft_ver_lbl":"Version:","ft_ds_lbl":"Design System:","ft_upd_lbl":"Stand:","sec_originator":"Ersteller / Ausgefüllt von (Ortszeit)","note_originator":"Angaben zur Person oder Stelle, die dieses Formular ausgefüllt hat – Datum & Uhrzeit in Ortszeit (Behörden-/Einsatzstandard).","lbl_orig_name":"Ausgefüllt von (Name / Funktion / Stelle)","ph_orig_name":"z. B. M. Mustermann, Einsatzleitung","lbl_orig_phone":"Direkte Telefonnummer / Durchwahl","ph_orig_phone":"z. B. +49 30 123456-78","lbl_local_dt":"Erstellungsdatum & -uhrzeit (Ortszeit)","btn_now_local":"⏱ Jetzt (Lokal)","tz_local_word":"Lokal","xcheck_utc_eq":"Entspricht UTC","xcheck_local_eq":"Ortszeit","xcheck_qc_ok":"✓ Zeitprüfung OK","xcheck_qc_warn":"⚠️ Zeitabweichung prüfen"},"en":{"meta_title":"Station Capabilities & Agency Liaison Report","meta_subtitle":"Local & regional communications capabilities and direct agency partnerships","nav_print":"🖨️ Print","sec_operator":"Radio Operator & Location Information","lbl_callsign":"Callsign","lbl_opname":"Operator Name(s)","lbl_location":"Location / Address","btn_coords":"Lookup Coordinates","lbl_utc":"Amateur Radio / Sent Timestamp (UTC)","btn_update_utc":"⏱ Now (UTC)","lbl_lat":"Latitude (Decimal Degrees)","lbl_lon":"Longitude (Decimal Degrees)","lbl_locator":"Maidenhead Locator (Grid)","btn_verify_map":"🗺 Verify on Map","geo_enter_address":"⚠️ Please enter an address.","geo_searching":"⏳ Looking up coordinates...","geo_not_found":"⚠️ No coordinates found for this address.","geo_error":"⚠️ Address lookup failed (offline or service unreachable).","sec_profile":"1. Station Profile & Backup Power Autonomy","lbl_station_type":"Station Type","opt_st_home":"Fixed Home Station","opt_st_portable":"Portable / Field Deployment (Go-Kit)","opt_st_mobile":"Mobile Station (Vehicle)","opt_st_shelter":"Dedicated Station inside Agency / Hospital","lbl_readiness":"Current Operational Status","opt_rdy_qrv":"Immediately Operational (QRV)","opt_rdy_cond":"Conditionally Operational (Setup time required)","opt_rdy_swl":"Receive / Monitoring Only (SWL)","opt_rdy_off":"Currently Unavailable","lbl_power_source":"Primary Backup Power Source","opt_pwr_mains":"Grid Mains Only (No UPS / Battery)","opt_pwr_battery":"Battery / LiFePO4","opt_pwr_solar":"Solar + Battery (Off-Grid)","opt_pwr_gen":"Generator + Battery","lbl_autonomy_h":"Estimated Autonomy / Runtime (Hours)","lbl_battery_wh":"Battery Capacity (Wh, optional)","sec_modes":"2. Communications & Data Capabilities","sub_local":"Local Traffic (VHF / UHF / Short-Range)","mod_vhf_uhf_fm":"2m / 70cm Voice (FM Simplex & Repeaters)","mod_dv":"Digital Voice (DMR / D-STAR / C4FM)","mod_vara_fm":"VARA FM (1200 / 9600 bd) / VARA Chat","mod_packet":"Packet Radio (AX.25 / 1200 / 9600 bd)","mod_aprs":"APRS (Position & Messaging / Digipeater / iGate)","mod_mesh":"Local Data Mesh (AREDN / Meshtastic / LoRa)","sub_regional":"Regional & Long-Range Traffic (HF / NVIS / Backhaul)","mod_hf_ssb":"HF Voice (SSB – NVIS 80m/40m & DX)","mod_wl_pactor":"Winlink PACTOR (P3 / P4)","mod_wl_vara_hf":"Winlink VARA HF / Mercury","mod_wl_rms":"Winlink RMS Gateway Operator (HF / VHF / UHF)","mod_js8":"JS8Call / Olivia / FT8 (Weak-Signal Text)","mod_sat":"Satellite Backhaul (QO-100 / Starlink)","lbl_freqs":"Primary Working Frequencies / Gateways / Repeaters","sec_liaison":"3. Direct Agency Liaison & Community Partners","note_liaison":"Select all agencies or organizations you have direct contact or integration with:","sub_bos":"Public Safety & Emergency Management Agencies","lia_fire":"Fire Department","lia_police":"Law Enforcement / Police","lia_ems":"Emergency Medical Services / EMS (DRK, ÖRK, ASB, JUH,...)","lia_thw":"Civil Protection / Technical Relief (THW / CERT)","lia_eoc":"Emergency Operations Center (EOC) / Municipality","sub_ngo":"Relief Organizations, Healthcare & Community","lia_hospital":"Hospital / Clinic / Care Facility","lia_ngo":"Other NGO / Welfare Organization","lia_neighborhood":"Neighborhood Aid / Community Emergency Hub","lia_kritis":"Critical Infrastructure / Utilities (Power, Water)","lbl_liaison_mode":"Type of Liaison / Integration","opt_lm_onsite":"Deployed On-Site (Operator inside facility / command post)","opt_lm_dual":"Dual-Hat Role (Operator is an active member/staff of the agency)","opt_lm_indirect":"Indirect (Contact via phone, local runner, or agency radio)","opt_lm_none":"No Direct Agency Liaison / General Emergency Station","opt_lm_sim":"Exercise Simulation Only (Simulated liaison for this drill)","lbl_partner_names":"Specific Partner Agencies / Facilities (e.g. Huntington Hospital, DRK Chapter)","sec_staff":"4. Staffing & Additional Capabilities","lbl_op_count":"Number of Operators at Station","lbl_langs":"Operating Languages","lang_de":"German","lang_en":"English","lang_es":"Spanish","lang_other":"Other","lbl_notes":"Special Capabilities, Antennas & Spare Equipment","sec_export":"Export & Submit Report","lbl_subject":"Suggested Subject:","email_subject_prefix":"Station Capabilities – Report from","btn_copy":"📋 Copy","btn_json":"📥 Download JSON","btn_load_json":"📂 Load JSON File","inst_title":"✉️ Transmission Instructions (Winlink Express & Email)","inst1":"<strong>Directly inside Winlink Express:</strong> Click <strong>Winlink</strong> — subject and JSON payload/attachment are populated automatically.","inst2":"<strong>Standalone in Browser:</strong> Save the JSON file using <strong>💾 Save JSON</strong>.","inst3":"Open <strong>Winlink Express</strong> (or your email client) and create a new message to the addressee provided by exercise control.","inst4":"<strong>Subject:</strong> Copy the suggested subject above (📋 button).","inst5":"<strong>Attachment:</strong> Attach the saved JSON file and send the message.","inst6":"Send the message via your preferred transport path.","req_callsign":"Please enter your callsign.","json_invalid":"⚠️ Invalid or corrupted JSON file.","num_source":"Standardized station capability and agency liaison form for international amateur radio emergency operations (LAXNORTHEAST · WLNET-OE). Structured for JSON aggregation and situational awareness mapping.","header_badge":"EU · Civil Protection & Emergency Radio","viewer_locked":"Viewing Received Winlink Report (Read-only mode)","viewer_unlocked":"Form Unlocked (Editing mode)","btn_unlock":"🔓 Unlock All Fields","btn_relock":"🔒 Re-lock Fields","ph_callsign":"e.g. DL1ABC","ph_opname":"First and last name","ph_location":"e.g. Musterstrasse 1, 10115 Berlin","btn_addr_coords":"📍 Lookup Address","ph_lat":"e.g. 52.520008","ph_lon":"e.g. 13.404954","coord_hint":"Format: WGS84 Decimal Degrees (dot or comma accepted, e.g. 52,520008 → 52.520008). Do not use DMS.","btn_gps":"📡 Get GPS","btn_pc_loc":"💻 PC Location","btn_usb_gps":"🔌 USB-GPS (NMEA)","btn_copied":"✓ Copied","btn_save_json":"💾 Save JSON","btn_print":"🖨 Print Form","sec_import":"Import Data","import_hint":"Importing overwrites current form values.","geo_enter_addr":"⚠️ Please enter an address or place first.","gps_unsupported":"⚠️ Geolocation is not supported by this browser.","gps_acquiring":"⏳ Acquiring high-accuracy GPS fix...","gps_ok":"✓ GPS position acquired","gps_error":"⚠️ GPS error:","pc_searching":"⏳ Retrieving PC location (Winlink / OS / network)...","pc_wl_gps_ok":"✓ Coordinates loaded from Winlink Express (PC/GPS)","pc_wl_grid_ok":"✓ Coordinates derived from Winlink Grid Square — please verify on map","pc_os_ok":"✓ PC location (OS / Wi-Fi) acquired","pc_ip_warn":"⚠️ Approximate PC location retrieved via IP address (city/ISP level). Please verify on the map!","pc_failed":"⚠️ Could not retrieve PC location. Enable OS Location Services, look up an address, or enter decimal degrees manually.","usb_unsupported":"⚠️ Web Serial (USB-GPS) is only supported in Chrome/Edge.","usb_reading":"⏳ Waiting for a valid NMEA fix from USB-GPS...","usb_ok":"✓ USB-GPS (NMEA) position acquired","usb_error":"⚠️ USB-GPS error:","coord_ok":"✓ Coordinates valid (WGS84 Decimal Degrees)","coord_comma_ok":"✓ Comma normalized to decimal point (WGS84 Decimal Degrees)","coord_low_prec":"Note: Few decimal places — low spatial precision.","coord_null_island":"⚠️ Note: Coordinates (0, 0) are in the Atlantic (\"Null Island\"). Please verify.","coord_err_dms":"Invalid format: Please enter Decimal Degrees (e.g. 52.520008), not Degrees/Minutes/Seconds (DMS).","coord_err_hemi":"Please use +/- signs instead of N/S/E/W/O letters (South/West = negative).","coord_err_multi":"Invalid number: Only one decimal separator (. or ,) and one coordinate per field allowed.","coord_err_nan":"Invalid coordinate: Please enter a valid decimal-degree number (e.g. 52.520008).","coord_err_lat_range":"Latitude must be between -90 and +90.","coord_err_lon_range":"Longitude must be between -180 and +180.","coord_err_pair":"Please provide both Latitude and Longitude.","coord_err_empty_map":"Please enter or retrieve valid coordinates first.","ft_form_lbl":"Form:","ft_ver_lbl":"Version:","ft_ds_lbl":"Design System:","ft_upd_lbl":"Updated:","sec_originator":"Form Completed By / Originator (Local Time)","note_originator":"Details of the person or agency who completed this form — date & time in Local Time (emergency management standard).","lbl_orig_name":"Completed By (Name / Role / Agency)","ph_orig_name":"e.g. Jane Doe, Incident Command","lbl_orig_phone":"Direct Phone Number","ph_orig_phone":"e.g. +49 30 123456-78","lbl_local_dt":"Form Entry Date & Time (Local Time)","btn_now_local":"⏱ Now (Local)","tz_local_word":"Local","xcheck_utc_eq":"Equivalent UTC","xcheck_local_eq":"Local Time","xcheck_qc_ok":"✓ Time Check OK","xcheck_qc_warn":"⚠️ Check Time Difference"}};
+
+/* ── Language & UI Helpers ── */
+function currentDict() {
+    const lang = document.documentElement.lang || 'de';
+    return I18N[lang] || I18N.de;
+}
+
+function getInitialLang() {
+    try {
+        const p = new URLSearchParams(window.location.search).get('lang');
+        if (p && I18N[p]) return p;
+    } catch (e) {}
+    try {
+        const h = (window.location.hash || '').replace('#', '').toLowerCase();
+        if (h && I18N[h]) return h;
+    } catch (e) {}
+    try {
+        const saved = localStorage.getItem('de_forms_lang') || localStorage.getItem('bbk_lang');
+        if (saved && I18N[saved]) return saved;
+    } catch (e) {}
+    return 'de';
+}
+
+function changeLanguage(lang) {
+    if (!lang || !I18N[lang]) lang = 'de';
+    const dict = I18N[lang];
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('de_forms_lang', lang); } catch (e) {}
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const k = el.getAttribute('data-i18n-placeholder');
+        if (dict[k] !== undefined) el.setAttribute('placeholder', dict[k]);
+    });
+    const sel = document.getElementById('lang-select');
+    if (sel && sel.value !== lang) sel.value = lang;
+    if (dict.meta_title) document.title = dict.meta_title;
+    if (isFormLocked) updateViewerBannerText();
+    if (typeof afterLangChange === 'function') afterLangChange(lang);
+    if (typeof updateTimeCrossChecks === 'function') updateTimeCrossChecks();
+    updateEmailSubject(lang);
+}
+
+function setCoordStatus(type, message) {
+    const box = document.getElementById('coord-status');
+    if (!box) return;
+    if (!message) {
+        box.className = 'status-box';
+        box.textContent = '';
+        return;
+    }
+    box.className = 'status-box visible status-' + type;
+    box.textContent = message;
+}
+
+/* ── Strict Decimal-Degree Coordinate Parser & Validator (Comma-Safe) ── */
+function parseDecimalDegree(raw, axis) {
+    const str = String(raw ?? '').trim();
+    if (!str) return { empty: true, valid: true, value: null, normalized: '', wasComma: false };
+
+    let s = str.replace(/[\u2212\u2013\u2014]/g, '-');
+
+    // 1. Detect DMS / DDM formats
+    if (/['"′″]/.test(s) || /[+-]?\d+\s+\d+/.test(s) || /°\s*\d/.test(s)) {
+        return { empty: false, valid: false, errorKey: 'coord_err_dms' };
+    }
+
+    // 2. Strip a single trailing degree sign (e.g. "52,520008°")
+    s = s.replace(/\s*°$/, '').trim();
+
+    // 3. Detect hemisphere letters attached to a number (e.g. "52.52 N", "52,52° O", "N 52.52")
+    if (/^(?:[NSEWO]\s*[+-]?\d+(?:[.,]\d+)?\s*°?|[+-]?\d+(?:[.,]\d+)?\s*°?\s*[NSEWO])$/i.test(s)) {
+        return { empty: false, valid: false, errorKey: 'coord_err_hemi' };
+    }
+
+    // 4. Reject multiple separators or pasted lat/lon pairs
+    const sepMatches = s.match(/[.,]/g);
+    if (sepMatches && sepMatches.length > 1) {
+        return { empty: false, valid: false, errorKey: 'coord_err_multi' };
+    }
+
+    // 5. Strict single decimal-degree number check (dot or comma)
+    if (!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(s)) {
+        return { empty: false, valid: false, errorKey: 'coord_err_nan' };
+    }
+
+    const wasComma = s.includes(',');
+    const dotStr = s.replace(',', '.');
+    const num = Number(dotStr);
+    if (!Number.isFinite(num)) {
+        return { empty: false, valid: false, errorKey: 'coord_err_nan' };
+    }
+
+    // 6. Enforce WGS84 bounds
+    const maxAbs = axis === 'lat' ? 90 : 180;
+    if (num < -maxAbs || num > maxAbs) {
+        return { empty: false, valid: false, errorKey: axis === 'lat' ? 'coord_err_lat_range' : 'coord_err_lon_range' };
+    }
+
+    const decPart = dotStr.split('.')[1] || '';
+    return {
+        empty: false,
+        valid: true,
+        value: num,
+        normalized: String(num),
+        wasComma,
+        decimals: decPart.length
+    };
+}
+
+/* Comma-safe numeric parser for metric / general numeric inputs */
+function parseDecimalNumber(raw) {
+    const s = String(raw ?? '').trim().replace(/[\u2212\u2013]/g, '-');
+    if (!s) return null;
+    if ((s.match(/[.,]/g) || []).length > 1) return null;
+    if (!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(s)) return null;
+    const n = Number(s.replace(',', '.'));
+    return Number.isFinite(n) ? n : null;
+}
+
+function setCoordFieldStyle(el, state) {
+    if (!el) return;
+    el.classList.remove('coord-valid', 'coord-invalid');
+    el.removeAttribute('aria-invalid');
+    if (state === 'valid') el.classList.add('coord-valid');
+    if (state === 'invalid') {
+        el.classList.add('coord-invalid');
+        el.setAttribute('aria-invalid', 'true');
+    }
+}
+
+function validateCoordinates(opts = {}) {
+    const { normalize = false, requirePair = false, showSuccess = false, silentEmpty = true } = opts;
+    const latEl = document.getElementById('latitude');
+    const lonEl = document.getElementById('longitude');
+    const D = currentDict();
+
+    const latRes = parseDecimalDegree(latEl?.value, 'lat');
+    const lonRes = parseDecimalDegree(lonEl?.value, 'lon');
+
+    if (latRes.empty && lonRes.empty) {
+        setCoordFieldStyle(latEl, 'clear');
+        setCoordFieldStyle(lonEl, 'clear');
+        if (requirePair) {
+            setCoordStatus('error', D.coord_err_empty_map);
+            latEl?.focus();
+            return { valid: false, lat: null, lon: null };
+        }
+        if (silentEmpty) setCoordStatus('', '');
+        return { valid: true, lat: null, lon: null };
+    }
+
+    if (!latRes.valid) {
+        setCoordFieldStyle(latEl, 'invalid');
+        setCoordFieldStyle(lonEl, lonRes.empty ? 'clear' : (lonRes.valid ? 'valid' : 'invalid'));
+        setCoordStatus('error', `${D.lbl_lat}: ${D[latRes.errorKey]}`);
+        return { valid: false, lat: null, lon: null, focusEl: latEl };
+    }
+    if (!lonRes.valid) {
+        setCoordFieldStyle(latEl, latRes.empty ? 'clear' : 'valid');
+        setCoordFieldStyle(lonEl, 'invalid');
+        setCoordStatus('error', `${D.lbl_lon}: ${D[lonRes.errorKey]}`);
+        return { valid: false, lat: null, lon: null, focusEl: lonEl };
+    }
+
+    if (latRes.empty !== lonRes.empty) {
+        setCoordFieldStyle(latEl, latRes.empty ? 'invalid' : 'valid');
+        setCoordFieldStyle(lonEl, lonRes.empty ? 'invalid' : 'valid');
+        setCoordStatus('error', D.coord_err_pair);
+        return { valid: false, lat: null, lon: null, focusEl: latRes.empty ? latEl : lonEl };
+    }
+
+    let normalizedComma = false;
+    if (normalize) {
+        if (latEl && latEl.value.trim() !== latRes.normalized) {
+            latEl.value = latRes.normalized;
+            if (latRes.wasComma) normalizedComma = true;
+        }
+        if (lonEl && lonEl.value.trim() !== lonRes.normalized) {
+            lonEl.value = lonRes.normalized;
+            if (lonRes.wasComma) normalizedComma = true;
+        }
+    }
+    setCoordFieldStyle(latEl, 'valid');
+    setCoordFieldStyle(lonEl, 'valid');
+    updateGridFromCoords(latRes.value, lonRes.value);
+
+    if (latRes.value === 0 && lonRes.value === 0) {
+        setCoordStatus('warn', D.coord_null_island);
+    } else if (latRes.decimals < 2 || lonRes.decimals < 2) {
+        const base = normalizedComma ? D.coord_comma_ok : D.coord_ok;
+        setCoordStatus('warn', `${base} (${latRes.value}, ${lonRes.value}) — ${D.coord_low_prec}`);
+    } else if (normalizedComma) {
+        setCoordStatus('ok', `${D.coord_comma_ok}: ${latRes.value}, ${lonRes.value}`);
+    } else if (showSuccess) {
+        setCoordStatus('ok', `${D.coord_ok}: ${latRes.value}, ${lonRes.value}`);
+    }
+
+    return { valid: true, lat: latRes.value, lon: lonRes.value, wasComma: normalizedComma };
+}
+
+function handleCoordInput() {
+    const latRaw = (document.getElementById('latitude')?.value || '').trim();
+    const lonRaw = (document.getElementById('longitude')?.value || '').trim();
+    if (!latRaw && !lonRaw) {
+        setCoordFieldStyle(document.getElementById('latitude'), 'clear');
+        setCoordFieldStyle(document.getElementById('longitude'), 'clear');
+        setCoordStatus('', '');
+        return;
+    }
+    if (/^[+-]?$|^[+-]?\d+[.,]$/.test(latRaw) || /^[+-]?$|^[+-]?\d+[.,]$/.test(lonRaw)) return;
+    validateCoordinates({ normalize: false, requirePair: false, showSuccess: false });
+}
+
+function handleCoordBlur(fieldId) {
+    const el = document.getElementById(fieldId);
+    if (!el) return;
+    const axis = fieldId === 'latitude' ? 'lat' : 'lon';
+    const res = parseDecimalDegree(el.value, axis);
+    if (!res.empty && res.valid && el.value.trim() !== res.normalized) {
+        el.value = res.normalized;
+    }
+    validateCoordinates({ normalize: true, requirePair: false, showSuccess: true });
+    onFormChange();
+}
+
+function applyValidCoords(lat, lon, statusType, statusMessage) {
+    const latNum = Number(lat), lonNum = Number(lon);
+    if (!Number.isFinite(latNum) || !Number.isFinite(lonNum) || Math.abs(latNum) > 90 || Math.abs(lonNum) > 180) {
+        setCoordStatus('error', currentDict().coord_err_nan);
+        return false;
+    }
+    const latEl = document.getElementById('latitude');
+    const lonEl = document.getElementById('longitude');
+    if (latEl) { latEl.value = latNum.toFixed(6); setCoordFieldStyle(latEl, 'valid'); }
+    if (lonEl) { lonEl.value = lonNum.toFixed(6); setCoordFieldStyle(lonEl, 'valid'); }
+    updateGridFromCoords(latNum, lonNum);
+    setCoordStatus(statusType || 'ok', statusMessage);
+    onFormChange();
+    return true;
+}
+
+/* ── Maidenhead Grid Square Helpers ── */
+function latLonToGrid(lat, lon) {
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return '';
+    const adjLon = lon + 180;
+    const adjLat = lat + 90;
+    const A = 'A'.charCodeAt(0), a = 'a'.charCodeAt(0);
+    const fLon = Math.min(17, Math.floor(adjLon / 20));
+    const fLat = Math.min(17, Math.floor(adjLat / 10));
+    const sLon = Math.floor((adjLon % 20) / 2);
+    const sLat = Math.floor(adjLat % 10);
+    const subLon = Math.min(23, Math.floor(((adjLon % 20) % 2) * 12));
+    const subLat = Math.min(23, Math.floor((adjLat % 1) * 24));
+    return String.fromCharCode(A + fLon) + String.fromCharCode(A + fLat) +
+           String(sLon) + String(sLat) +
+           String.fromCharCode(a + subLon) + String.fromCharCode(a + subLat);
+}
+
+function gridToLatLon(grid) {
+    const g = String(grid || '').trim().toUpperCase();
+    if (!/^[A-R]{2}\d{2}(?:[A-X]{2})?$/.test(g)) return null;
+    let lon = (g.charCodeAt(0) - 65) * 20 - 180 + Number(g[2]) * 2;
+    let lat = (g.charCodeAt(1) - 65) * 10 - 90 + Number(g[3]) * 1;
+    if (g.length >= 6) {
+        lon += (g.charCodeAt(4) - 65) * (2 / 24) + (1 / 24);
+        lat += (g.charCodeAt(5) - 65) * (1 / 24) + (1 / 48);
+    } else {
+        lon += 1;
+        lat += 0.5;
+    }
+    return { lat, lon };
+}
+
+function updateGridFromCoords(lat, lon) {
+    const gridEl = document.getElementById('grid-locator');
+    if (gridEl && Number.isFinite(lat) && Number.isFinite(lon)) {
+        gridEl.value = latLonToGrid(lat, lon);
+    }
+}
+
+/* ── Coordinate Retrieval: Winlink PC Tags · GPS · PC Location · USB-GPS · Address ── */
+function isUnreplacedWinlinkTag(v) {
+    const s = String(v || '').trim();
+    return !s || /^\{.*\}$/.test(s) || s.includes('{GPS') || s.includes('{Lat') || s.includes('{Lon') || s.includes('{Grid');
+}
+
+function parseWinlinkSignedOrHemi(raw, axis) {
+    if (isUnreplacedWinlinkTag(raw)) return null;
+    let s = String(raw).trim().replace(',', '.');
+    const hemiMatch = s.match(/^([+-]?\d+(?:\.\d+)?)\s*([NSEW])$/i);
+    if (hemiMatch) {
+        let v = Number(hemiMatch[1]);
+        const h = hemiMatch[2].toUpperCase();
+        if (h === 'S' || h === 'W') v = -Math.abs(v);
+        if (h === 'N' || h === 'E') v = Math.abs(v);
+        return Number.isFinite(v) ? v : null;
+    }
+    const res = parseDecimalDegree(s, axis);
+    return (!res.empty && res.valid) ? res.value : null;
+}
+
+function getWinlinkInjectedPosition() {
+    const gpsSigned = document.getElementById('wl-gps-signed')?.value || '';
+    if (!isUnreplacedWinlinkTag(gpsSigned)) {
+        const parts = gpsSigned.trim().split(/[\s,;]+/).filter(Boolean);
+        if (parts.length >= 2) {
+            const lat = parseWinlinkSignedOrHemi(parts[0], 'lat');
+            const lon = parseWinlinkSignedOrHemi(parts[1], 'lon');
+            if (lat !== null && lon !== null) return { lat, lon, source: 'winlink-gps' };
+        }
+    }
+    const wlLat = parseWinlinkSignedOrHemi(document.getElementById('wl-lat')?.value, 'lat');
+    const wlLon = parseWinlinkSignedOrHemi(document.getElementById('wl-lon')?.value, 'lon');
+    if (wlLat !== null && wlLon !== null) return { lat: wlLat, lon: wlLon, source: 'winlink-gps' };
+
+    const wlGrid = document.getElementById('wl-grid')?.value || '';
+    if (!isUnreplacedWinlinkTag(wlGrid)) {
+        const fromGrid = gridToLatLon(wlGrid);
+        if (fromGrid) return { lat: fromGrid.lat, lon: fromGrid.lon, source: 'winlink-grid', grid: wlGrid.trim() };
+    }
+    return null;
+}
+
+function getGPS() {
+    const D = currentDict();
+    if (!navigator.geolocation) {
+        const wl = getWinlinkInjectedPosition();
+        if (wl && wl.source === 'winlink-gps') {
+            applyValidCoords(wl.lat, wl.lon, 'ok', `${D.pc_wl_gps_ok} (${wl.lat.toFixed(6)}, ${wl.lon.toFixed(6)})`);
+            return;
+        }
+        setCoordStatus('error', D.gps_unsupported);
+        return;
+    }
+    setCoordStatus('info', D.gps_acquiring);
+    navigator.geolocation.getCurrentPosition(
+        pos => {
+            const acc = Number.isFinite(pos.coords.accuracy) ? ` (±${Math.round(pos.coords.accuracy)} m)` : '';
+            applyValidCoords(pos.coords.latitude, pos.coords.longitude, 'ok', `${D.gps_ok}${acc}`);
+        },
+        err => {
+            const wl = getWinlinkInjectedPosition();
+            if (wl && wl.source === 'winlink-gps') {
+                applyValidCoords(wl.lat, wl.lon, 'ok', `${D.pc_wl_gps_ok} (${wl.lat.toFixed(6)}, ${wl.lon.toFixed(6)})`);
+                return;
+            }
+            setCoordStatus('error', `${D.gps_error} ${err.message}`);
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+    );
+}
+
+async function getPCLocation() {
+    const D = currentDict();
+    setCoordStatus('info', D.pc_searching);
+
+    const wl = getWinlinkInjectedPosition();
+    if (wl) {
+        if (wl.source === 'winlink-gps') {
+            applyValidCoords(wl.lat, wl.lon, 'ok', `${D.pc_wl_gps_ok} (${wl.lat.toFixed(6)}, ${wl.lon.toFixed(6)})`);
+        } else {
+            applyValidCoords(wl.lat, wl.lon, 'warn', `${D.pc_wl_grid_ok} [${wl.grid}]`);
+        }
+        return;
+    }
+
+    if (navigator.geolocation) {
+        const osPos = await new Promise(resolve => {
+            navigator.geolocation.getCurrentPosition(
+                pos => resolve(pos),
+                () => resolve(null),
+                { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+            );
+        });
+        if (osPos) {
+            const acc = Number.isFinite(osPos.coords.accuracy) ? ` (±${Math.round(osPos.coords.accuracy)} m)` : '';
+            applyValidCoords(osPos.coords.latitude, osPos.coords.longitude, 'ok', `${D.pc_os_ok}${acc}`);
+            return;
+        }
+    }
+
+    const ipEndpoints = [
+        {
+            url: 'https://get.geojs.io/v1/ip/geo.json',
+            parse: d => ({ lat: Number(d.latitude), lon: Number(d.longitude), city: [d.city, d.region, d.country].filter(Boolean).join(', ') })
+        },
+        {
+            url: 'https://ipapi.co/json/',
+            parse: d => ({ lat: Number(d.latitude), lon: Number(d.longitude), city: [d.city, d.region, d.country_name].filter(Boolean).join(', ') })
+        }
+    ];
+    for (const ep of ipEndpoints) {
+        try {
+            const res = await fetch(ep.url, { headers: { Accept: 'application/json' } });
+            if (!res.ok) continue;
+            const parsed = ep.parse(await res.json());
+            if (Number.isFinite(parsed.lat) && Number.isFinite(parsed.lon) && Math.abs(parsed.lat) <= 90 && Math.abs(parsed.lon) <= 180) {
+                const cityTag = parsed.city ? ` [${parsed.city}]` : '';
+                applyValidCoords(parsed.lat, parsed.lon, 'warn', `${D.pc_ip_warn}${cityTag}`);
+                return;
+            }
+        } catch (e) {}
+    }
+
+    setCoordStatus('error', D.pc_failed);
+}
+
+function nmeaToDecimal(val, hemi) {
+    if (!val || !hemi) return null;
+    const dot = val.indexOf('.');
+    if (dot < 2) return null;
+    const degLen = (hemi === 'N' || hemi === 'S') ? 2 : 3;
+    const deg = Number(val.slice(0, degLen));
+    const min = Number(val.slice(degLen));
+    if (!Number.isFinite(deg) || !Number.isFinite(min)) return null;
+    let dec = deg + (min / 60);
+    if (hemi === 'S' || hemi === 'W') dec = -dec;
+    return dec;
+}
+
+function parseNmeaSentence(line) {
+    const p = line.trim().split(',');
+    if (/^\$G[NP]GGA$/i.test(p[0]) && Number(p[6]) > 0) {
+        const lat = nmeaToDecimal(p[2], p[3]);
+        const lon = nmeaToDecimal(p[4], p[5]);
+        if (lat !== null && lon !== null) return { lat, lon };
+    }
+    if (/^\$G[NP]RMC$/i.test(p[0]) && p[2] === 'A') {
+        const lat = nmeaToDecimal(p[3], p[4]);
+        const lon = nmeaToDecimal(p[5], p[6]);
+        if (lat !== null && lon !== null) return { lat, lon };
+    }
+    return null;
+}
+
+async function getUsbGPS() {
+    const D = currentDict();
+    if (!('serial' in navigator)) { setCoordStatus('error', D.usb_unsupported); return; }
+    let port = null, reader = null;
+    try {
+        port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 9600 });
+        setCoordStatus('info', D.usb_reading);
+        const decoder = new TextDecoder();
+        reader = port.readable.getReader();
+        let buf = '';
+        const deadline = Date.now() + 10000;
+        while (Date.now() < deadline) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buf += decoder.decode(value, { stream: true });
+            const lines = buf.split(/\r?\n/);
+            buf = lines.pop() || '';
+            for (const line of lines) {
+                const fix = parseNmeaSentence(line);
+                if (fix) {
+                    applyValidCoords(fix.lat, fix.lon, 'ok', `${D.usb_ok} (${fix.lat.toFixed(6)}, ${fix.lon.toFixed(6)})`);
+                    return;
+                }
+            }
+        }
+        setCoordStatus('error', `${D.usb_error} Timeout`);
+    } catch (e) {
+        if (e && e.name !== 'NotFoundError') setCoordStatus('error', `${D.usb_error} ${e.message}`);
+    } finally {
+        try { if (reader) { await reader.cancel(); reader.releaseLock(); } } catch (e) {}
+        try { if (port) await port.close(); } catch (e) {}
+    }
+}
+
+async function lookupCoordinates() {
+    const loc = (document.getElementById(LOC_FIELD)?.value || '').trim();
+    const D = currentDict();
+    if (!loc) {
+        setCoordStatus('warn', D.geo_enter_addr);
+        document.getElementById(LOC_FIELD)?.focus();
+        return;
+    }
+    setCoordStatus('info', D.geo_searching);
+    try {
+        let lat = null, lon = null, label = '';
+        try {
+            const res = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(loc), { headers: { Accept: 'application/json' } });
+            if (res.ok) {
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    lat = Number(data[0].lat); lon = Number(data[0].lon); label = data[0].display_name || loc;
+                }
+            }
+        } catch (e) {}
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+            const res2 = await fetch('https://photon.komoot.io/api/?limit=1&q=' + encodeURIComponent(loc));
+            if (res2.ok) {
+                const data2 = await res2.json();
+                if (data2?.features?.length > 0) {
+                    const feat = data2.features[0];
+                    lon = Number(feat.geometry.coordinates[0]); lat = Number(feat.geometry.coordinates[1]);
+                    const p = feat.properties || {};
+                    label = [p.name, p.street, p.city, p.state, p.country].filter(Boolean).join(', ') || loc;
+                }
+            }
+        }
+        if (Number.isFinite(lat) && Number.isFinite(lon)) {
+            applyValidCoords(lat, lon, 'ok', '✓ ' + label);
+        } else {
+            setCoordStatus('warn', D.geo_not_found);
+        }
+    } catch (e) {
+        setCoordStatus('error', D.geo_error);
+    }
+}
+
+function checkOSM() {
+    const check = validateCoordinates({ normalize: true, requirePair: true, showSuccess: false });
+    if (!check.valid) { check.focusEl?.focus(); return; }
+    window.open(`https://www.openstreetmap.org/?mlat=${check.lat}&mlon=${check.lon}#map=16/${check.lat}/${check.lon}`, '_blank');
+}
+
+/* ── Local & UTC Date-Time, Originator, Value Helpers & Export / Import / Winlink ── */
+const LOCAL_DT_FIELD = 'local-datetime';
+let utcManuallyEdited = false;
+let importedOriginatorTzOffset = null;
+let importedOriginatorTzName = null;
+
+function getLocalTzOffsetStr(date = new Date()) {
+    const offMin = -date.getTimezoneOffset();
+    const sign = offMin >= 0 ? '+' : '-';
+    const abs = Math.abs(offMin);
+    const pad = n => String(n).padStart(2, '0');
+    return `${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
+}
+
+function getLocalTzShort(date = new Date()) {
+    const offMin = -date.getTimezoneOffset();
+    const sign = offMin >= 0 ? '+' : '-';
+    const abs = Math.abs(offMin);
+    const h = Math.floor(abs / 60), m = abs % 60;
+    return m ? `UTC${sign}${h}:${String(m).padStart(2, '0')}` : `UTC${sign}${h}`;
+}
+
+function getLocalTzName() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) { return null; }
+}
+
+function getUTCParts(now = new Date()) {
+    const pad = n => String(n).padStart(2, '0');
+    const yyyy = String(now.getUTCFullYear());
+    const mm = pad(now.getUTCMonth() + 1);
+    const dd = pad(now.getUTCDate());
+    const hh = pad(now.getUTCHours());
+    const mi = pad(now.getUTCMinutes());
+    const ss = pad(now.getUTCSeconds());
+    return {
+        iso: `${yyyy}-${mm}-${dd}T${hh}:${mi}:${ss}Z`,
+        compact: `${yyyy}${mm}${dd}T${hh}${mi}Z`,
+        formatted: `${yyyy}-${mm}-${dd} ${hh}:${mi} UTC`,
+        inputVal: `${yyyy}-${mm}-${dd}T${hh}:${mi}`
+    };
+}
+
+function getLocalParts(now = new Date()) {
+    const pad = n => String(n).padStart(2, '0');
+    const yyyy = String(now.getFullYear());
+    const mm = pad(now.getMonth() + 1);
+    const dd = pad(now.getDate());
+    const hh = pad(now.getHours());
+    const mi = pad(now.getMinutes());
+    const ss = pad(now.getSeconds());
+    const offset = getLocalTzOffsetStr(now);
+    const tzShort = getLocalTzShort(now);
+    return {
+        isoLocal: `${yyyy}-${mm}-${dd}T${hh}:${mi}:${ss}${offset}`,
+        offset,
+        tzShort,
+        formatted: `${yyyy}-${mm}-${dd} ${hh}:${mi} (${tzShort})`,
+        inputVal: `${yyyy}-${mm}-${dd}T${hh}:${mi}`
+    };
+}
+
+function parseUtcInputToDate(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return null;
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?/);
+    if (!m) return null;
+    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)));
+}
+
+function parseLocalInputToDate(raw, offsetOverride = null) {
+    const s = String(raw || '').trim();
+    if (!s) return null;
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?/);
+    if (!m) return null;
+    if (offsetOverride && /^[+-]\d{2}:\d{2}$/.test(offsetOverride)) {
+        const d = new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6] || '00'}${offsetOverride}`);
+        return isNaN(d) ? null : d;
+    }
+    return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+}
+
+function setLocalDateTime(now = new Date(), clearImportedTz = true) {
+    if (clearImportedTz) {
+        importedOriginatorTzOffset = null;
+        importedOriginatorTzName = null;
+    }
+    const el = document.getElementById(LOCAL_DT_FIELD);
+    if (el) el.value = getLocalParts(now).inputVal;
+    updateTimeCrossChecks();
+    onFormChange();
+}
+
+function setUTC(now = new Date(), markManual = false) {
+    const parts = getUTCParts(now);
+    const el = document.getElementById(UTC_FIELD);
+    if (el) el.value = parts.inputVal;
+    utcManuallyEdited = markManual;
+    updateTimeCrossChecks();
+    if (typeof onUtcUpdated === 'function') onUtcUpdated(parts.formatted);
+    onFormChange();
+}
+
+function onLocalTimeEdited() {
+    importedOriginatorTzOffset = null;
+    importedOriginatorTzName = null;
+    updateTimeCrossChecks();
+    onFormChange();
+}
+
+function onUtcTimeEdited() {
+    utcManuallyEdited = true;
+    updateTimeCrossChecks();
+    onFormChange();
+}
+
+function updateTimeCrossChecks() {
+    const D = currentDict();
+    const locVal = document.getElementById(LOCAL_DT_FIELD)?.value || '';
+    const utcVal = document.getElementById(UTC_FIELD)?.value || '';
+    const dLocal = parseLocalInputToDate(locVal, importedOriginatorTzOffset);
+    const dUtc = parseUtcInputToDate(utcVal);
+
+    const tzPill = document.getElementById('local-tz-pill');
+    if (tzPill) {
+        const tzLbl = importedOriginatorTzOffset
+            ? `UTC${importedOriginatorTzOffset}`
+            : getLocalTzShort(dLocal || new Date());
+        tzPill.textContent = `${D.tz_local_word || 'Lokal'} (${tzLbl})`;
+    }
+
+    const locBox = document.getElementById('local-time-xcheck');
+    if (locBox) {
+        if (dLocal) {
+            locBox.className = 'time-xcheck no-print';
+            locBox.textContent = `↔ ${D.xcheck_utc_eq || 'Entspricht UTC'}: ${getUTCParts(dLocal).formatted}`;
+        } else {
+            locBox.textContent = '';
+            locBox.className = 'time-xcheck no-print hidden';
+        }
+    }
+
+    const utcBox = document.getElementById('utc-time-xcheck');
+    if (utcBox) {
+        if (dUtc) {
+            const locEq = getLocalParts(dUtc).formatted;
+            if (dLocal) {
+                const diffMin = Math.round((dUtc.getTime() - dLocal.getTime()) / 60000);
+                const absMin = Math.abs(diffMin);
+                const sign = diffMin >= 0 ? '+' : '−';
+                const fmtDiff = absMin >= 60 ? `${sign}${Math.floor(absMin / 60)}h ${absMin % 60}m` : `${sign}${absMin} min`;
+                const ok = diffMin >= -5 && diffMin <= 180;
+                utcBox.className = `time-xcheck no-print ${ok ? 'ok' : 'warn'}`;
+                utcBox.textContent = `↔ ${D.xcheck_local_eq || 'Ortszeit'}: ${locEq}  ·  ${ok ? (D.xcheck_qc_ok || '✓ Zeitprüfung OK') : (D.xcheck_qc_warn || '⚠️ Differenz prüfen')} (Δ ${fmtDiff})`;
+            } else {
+                utcBox.className = 'time-xcheck no-print';
+                utcBox.textContent = `↔ ${D.xcheck_local_eq || 'Ortszeit'}: ${locEq}`;
+            }
+        } else {
+            utcBox.textContent = '';
+            utcBox.className = 'time-xcheck no-print hidden';
+        }
+    }
+    if (typeof updateFormSpecificTimeChecks === 'function') updateFormSpecificTimeChecks();
+}
+
+function val(id) {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    const v = (el.value || '').trim();
+    return v ? v : null;
+}
+
+function numVal(id) {
+    return parseDecimalNumber(val(id));
+}
+
+function radioVal(name) {
+    const el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : null;
+}
+
+function checkedVals(name) {
+    return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(c => c.value);
+}
+
+function onFormChange() {
+    updateEmailSubject();
+}
+
+function buildJsonFilename(now = new Date()) {
+    const { compact } = getUTCParts(now);
+    const cs = (document.getElementById(CS_FIELD)?.value || 'CALLSIGN').trim().toUpperCase()
+        .replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'CALLSIGN';
+    return `${FORM_PREFIX}_${cs}_${compact}.json`;
+}
+
+function copyEmailSubject() {
+    const txt = document.getElementById('email-subject')?.textContent || '';
+    const btn = document.getElementById('copy-subject-btn');
+    const D = currentDict();
+    const done = () => {
+        if (!btn) return;
+        btn.textContent = D.btn_copied;
+        setTimeout(() => { btn.textContent = D.btn_copy; }, 1500);
+    };
+    if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+    } else {
+        fallbackCopy(txt, done);
+    }
+}
+
+function fallbackCopy(txt, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+}
+
+function validateBeforeExport() {
+    const csEl = document.getElementById(CS_FIELD);
+    const cs = (csEl?.value || '').trim().toUpperCase();
+    if (!cs) {
+        alert(currentDict().req_callsign);
+        csEl?.focus();
+        return null;
+    }
+    const coords = validateCoordinates({ normalize: true, requirePair: false, showSuccess: false });
+    if (!coords.valid) {
+        coords.focusEl?.focus();
+        return null;
+    }
+    return { callsign: cs, lat: coords.lat, lon: coords.lon };
+}
+
+function buildOriginatorBlock(fallbackNow = new Date()) {
+    const raw = (document.getElementById(LOCAL_DT_FIELD)?.value || '').trim();
+    const m = raw.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})(?::(\d{2}))?/);
+    let isoLocal, tzOffset, tzName;
+    if (m) {
+        const dLocal = parseLocalInputToDate(raw, importedOriginatorTzOffset) || fallbackNow;
+        tzOffset = importedOriginatorTzOffset || getLocalTzOffsetStr(dLocal);
+        tzName = importedOriginatorTzOffset ? importedOriginatorTzName : getLocalTzName();
+        isoLocal = `${m[1]}T${m[2]}:${m[3] || '00'}${tzOffset}`;
+    } else {
+        const lp = getLocalParts(fallbackNow);
+        isoLocal = lp.isoLocal;
+        tzOffset = lp.offset;
+        tzName = getLocalTzName();
+    }
+    return {
+        name: val('originator-name'),
+        phone: val('originator-phone'),
+        timestamp_local: isoLocal,
+        timezone_offset: tzOffset,
+        timezone_name: tzName
+    };
+}
+
+function buildOperatorBlock(now, v) {
+    const radioDate = parseUtcInputToDate(document.getElementById(UTC_FIELD)?.value) || now;
+    const { iso } = getUTCParts(radioDate);
+    const op = {
+        timestamp_utc: iso,
+        callsign: v.callsign,
+        name: val('operator-name'),
+        location: val(LOC_FIELD),
+        latitude: v.lat,
+        longitude: v.lon
+    };
+    const grid = val('grid-locator');
+    if (grid || FORM_ID === 'station-capabilities') op.grid_locator = grid;
+    return op;
+}
+
+function populateOriginatorFromJson(data) {
+    const orig = data?.originator;
+    if (!orig || typeof orig !== 'object') return;
+    if (orig.name !== undefined && orig.name !== null && document.getElementById('originator-name')) {
+        document.getElementById('originator-name').value = orig.name;
+    }
+    if (orig.phone !== undefined && orig.phone !== null && document.getElementById('originator-phone')) {
+        document.getElementById('originator-phone').value = orig.phone;
+    }
+    if (orig.timestamp_local && document.getElementById(LOCAL_DT_FIELD)) {
+        const m = String(orig.timestamp_local).trim().match(/^(\d{4}-\d{2}-\d{2})[T\s](\d{2}:\d{2})(?::\d{2})?([+-]\d{2}:\d{2})?/);
+        if (m) {
+            document.getElementById(LOCAL_DT_FIELD).value = `${m[1]}T${m[2]}`;
+            importedOriginatorTzOffset = orig.timezone_offset || m[3] || null;
+            importedOriginatorTzName = orig.timezone_name || null;
+        }
+    }
+}
+
+function populateOperatorFromJson(data) {
+    if (!data?.operator) return;
+    const op = data.operator;
+    if (op.callsign) document.getElementById(CS_FIELD).value = String(op.callsign).toUpperCase();
+    if (op.name !== undefined && op.name !== null) document.getElementById('operator-name').value = op.name;
+    if (op.location !== undefined && op.location !== null) document.getElementById(LOC_FIELD).value = op.location;
+    if (op.timestamp_utc) {
+        const m = String(op.timestamp_utc).match(/^(\d{4}-\d{2}-\d{2})[T\s](\d{2}:\d{2})/);
+        if (m) {
+            document.getElementById(UTC_FIELD).value = `${m[1]}T${m[2]}`;
+            utcManuallyEdited = true;
+        }
+    }
+    if (op.latitude !== undefined && op.latitude !== null) document.getElementById('latitude').value = op.latitude;
+    if (op.longitude !== undefined && op.longitude !== null) document.getElementById('longitude').value = op.longitude;
+    if (op.grid_locator && document.getElementById('grid-locator')) document.getElementById('grid-locator').value = op.grid_locator;
+    validateCoordinates({ normalize: true, requirePair: false, showSuccess: false });
+}
+
+function populateFromJson(data) {
+    if (!data || typeof data !== 'object') return;
+    populateOriginatorFromJson(data);
+    populateOperatorFromJson(data);
+    if (typeof populateFormSpecific === 'function') populateFormSpecific(data);
+    updateTimeCrossChecks();
+    updateEmailSubject();
+}
+
+function downloadJSON() {
+    const validated = validateBeforeExport();
+    if (!validated) return;
+    const now = new Date();
+    if (!utcManuallyEdited || !document.getElementById(UTC_FIELD)?.value) setUTC(now, false);
+    if (!document.getElementById(LOCAL_DT_FIELD)?.value) setLocalDateTime(now, false);
+    const radioDate = parseUtcInputToDate(document.getElementById(UTC_FIELD)?.value) || now;
+    const payload = buildFormPayload(radioDate, validated);
+    const fn = buildJsonFilename(radioDate);
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = fn;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function loadJSONFile(event) {
+    const file = event.target?.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        try {
+            const parsed = JSON.parse(e.target.result);
+            populateFromJson(parsed);
+        } catch (err) {
+            alert(currentDict().json_invalid);
+        }
+        event.target.value = '';
+    };
+    reader.readAsText(file);
+}
+
+function prepareWinlinkSubmission() {
+    const validated = validateBeforeExport();
+    if (!validated) return false;
+    const now = new Date();
+    if (!utcManuallyEdited || !document.getElementById(UTC_FIELD)?.value) setUTC(now, false);
+    if (!document.getElementById(LOCAL_DT_FIELD)?.value) setLocalDateTime(now, false);
+    const radioDate = parseUtcInputToDate(document.getElementById(UTC_FIELD)?.value) || now;
+    const subject = document.getElementById('email-subject')?.textContent.trim() || '';
+    const json = JSON.stringify(buildFormPayload(radioDate, validated), null, 2);
+    const fn = buildJsonFilename(radioDate);
+    document.getElementById('winlink-subject').value = subject;
+    document.getElementById('winlink-message-body').value = json;
+    document.getElementById('parseme').value = json;
+    document.getElementById('winlink-attached-file').value = fn;
+    document.getElementById('winlink-attached-text').value = json;
+    return true;
+}
+
+let isFormLocked = false;
+
+function updateViewerBannerText() {
+    const D = currentDict();
+    const bannerMsg = document.getElementById('banner-msg');
+    const toggleBtn = document.getElementById('btn-toggle-lock');
+    if (bannerMsg) bannerMsg.textContent = isFormLocked ? D.viewer_locked : D.viewer_unlocked;
+    if (toggleBtn) toggleBtn.textContent = isFormLocked ? D.btn_unlock : D.btn_relock;
+}
+
+function setFormLock(lock) {
+    isFormLocked = lock;
+    document.querySelectorAll('section:not(.export-section):not(.import-section)').forEach(sec => {
+        sec.querySelectorAll('input, select, textarea').forEach(el => {
+            if (el.type === 'hidden' || el.type === 'file') return;
+            if (el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'radio') el.disabled = lock;
+            else el.readOnly = lock;
+            el.classList.toggle('locked-field', lock);
+        });
+        sec.querySelectorAll('button').forEach(btn => { btn.disabled = lock; });
+    });
+    const banner = document.getElementById('viewer-banner');
+    const wlSubmit = document.getElementById('winlink-submit');
+    if (banner) banner.style.display = 'flex';
+    updateViewerBannerText();
+    if (wlSubmit) wlSubmit.style.display = lock ? 'none' : '';
+}
+
+function toggleFormLock() { setFormLock(!isFormLocked); }
+
+function cleanWinlinkRaw(raw) {
+    if (!raw) return '';
+    return raw
+        .replace(/<br\s*[\/]?>/gi, '\n')
+        .replace(/&quot;/g, '"').replace(/&#34;/g, '"')
+        .replace(/&apos;/g, "'").replace(/&#39;/g, "'")
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+}
+
+function checkAndLoadWinlinkData() {
+    const candidateIds = ['parseme', 'winlink-message-body', 'winlink-message', 'winlink-attached-text'];
+    for (const id of candidateIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        let raw = (el.value || el.textContent || '').trim();
+        if (!raw || raw.startsWith('{var') || raw.startsWith('&lcub;var') || raw === '{var ' + el.name + '}') continue;
+        raw = cleanWinlinkRaw(raw);
+        const first = raw.indexOf('{'), last = raw.lastIndexOf('}');
+        if (first !== -1 && last > first) {
+            try {
+                const parsed = JSON.parse(raw.substring(first, last + 1));
+                if (parsed && (parsed.form || parsed.operator || parsed.responses || parsed.comms)) {
+                    populateFromJson(parsed);
+                    setFormLock(true);
+                    return true;
+                }
+            } catch (e) { console.warn(`Failed parsing JSON from #${id}:`, e); }
+        }
+    }
+    return false;
+}
+
+window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+        el.dataset.savedPlaceholder = el.getAttribute('placeholder');
+        el.removeAttribute('placeholder');
+    });
+    document.querySelectorAll('input[type="date"], input[type="time"], input[type="datetime-local"]').forEach(el => {
+        if (!el.value) el.classList.add('print-empty-dt');
+    });
+});
+window.addEventListener('afterprint', () => {
+    document.querySelectorAll('[data-saved-placeholder]').forEach(el => {
+        el.setAttribute('placeholder', el.dataset.savedPlaceholder);
+        delete el.dataset.savedPlaceholder;
+    });
+    document.querySelectorAll('.print-empty-dt').forEach(el => el.classList.remove('print-empty-dt'));
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    if ('serial' in navigator) {
+        document.getElementById('btn-usb-gps')?.classList.remove('hidden');
+    }
+    const now = new Date();
+    setLocalDateTime(now, true);
+    setUTC(now, false);
+    changeLanguage(getInitialLang());
+    const loadedViewer = checkAndLoadWinlinkData();
+    if (!loadedViewer) {
+        const wl = getWinlinkInjectedPosition();
+        if (wl && wl.source === 'winlink-gps') {
+            applyValidCoords(wl.lat, wl.lon, 'ok', `${currentDict().pc_wl_gps_ok} (${wl.lat.toFixed(6)}, ${wl.lon.toFixed(6)})`);
+        }
+    }
+});
+
+/* ── Form-Specific Logic ── */
+function updateEmailSubject(lang) {
+    const cs = (document.getElementById('callsign')?.value || 'CALLSIGN').trim().toUpperCase();
+    const rdy = (document.getElementById('readiness')?.value || 'qrv').toUpperCase();
+    const D = (lang && I18N[lang]) ? I18N[lang] : currentDict();
+    const el = document.getElementById('email-subject');
+    if (el) el.textContent = D.email_subject_prefix + ' ' + cs + ' [' + rdy + ']';
+}
+
+function buildFormPayload(now, v) {
+    return {
+        schema_version: '1.0',
+        form: { id: FORM_ID, version: FORM_VERSION, lang: document.documentElement.lang || 'de' },
+        originator: buildOriginatorBlock(now),
+        operator: buildOperatorBlock(now, v),
+        station_profile: {
+            station_type: val('station-type'),
+            readiness: val('readiness'),
+            power_source: val('power-source'),
+            autonomy_hours: numVal('autonomy-hours'),
+            battery_capacity_wh: numVal('battery-wh')
+        },
+        capabilities: {
+            local_modes: checkedVals('cap_local'),
+            regional_modes: checkedVals('cap_regional'),
+            working_frequencies: val('working-freqs')
+        },
+        agency_liaison: {
+            organizations: checkedVals('cap_liaison'),
+            liaison_mode: val('liaison-mode'),
+            partner_names: val('partner-names')
+        },
+        staffing: {
+            operator_count: val('op-count'),
+            languages: checkedVals('cap_lang'),
+            notes: val('cap-notes')
+        }
+    };
+}
+
+function populateFormSpecific(d) {
+    if (d.station_profile) {
+        if (d.station_profile.station_type) document.getElementById('station-type').value = d.station_profile.station_type;
+        if (d.station_profile.readiness) document.getElementById('readiness').value = d.station_profile.readiness;
+        if (d.station_profile.power_source) document.getElementById('power-source').value = d.station_profile.power_source;
+        if (d.station_profile.autonomy_hours != null) document.getElementById('autonomy-hours').value = d.station_profile.autonomy_hours;
+        if (d.station_profile.battery_capacity_wh != null) document.getElementById('battery-wh').value = d.station_profile.battery_capacity_wh;
+    }
+    if (d.capabilities) {
+        if (Array.isArray(d.capabilities.local_modes)) {
+            const s1 = new Set(d.capabilities.local_modes);
+            document.querySelectorAll('input[name="cap_local"]').forEach(cb => { cb.checked = s1.has(cb.value); });
+        }
+        if (Array.isArray(d.capabilities.regional_modes)) {
+            const s2 = new Set(d.capabilities.regional_modes);
+            document.querySelectorAll('input[name="cap_regional"]').forEach(cb => { cb.checked = s2.has(cb.value); });
+        }
+        if (d.capabilities.working_frequencies != null) document.getElementById('working-freqs').value = d.capabilities.working_frequencies;
+    }
+    if (d.agency_liaison) {
+        if (Array.isArray(d.agency_liaison.organizations)) {
+            const s3 = new Set(d.agency_liaison.organizations.map(v => v === 'red_cross_ems' ? 'ems' : v));
+            document.querySelectorAll('input[name="cap_liaison"]').forEach(cb => { cb.checked = s3.has(cb.value); });
+        }
+        if (d.agency_liaison.liaison_mode) document.getElementById('liaison-mode').value = d.agency_liaison.liaison_mode;
+        if (d.agency_liaison.partner_names != null) document.getElementById('partner-names').value = d.agency_liaison.partner_names;
+    }
+    if (d.staffing) {
+        if (d.staffing.operator_count) document.getElementById('op-count').value = d.staffing.operator_count;
+        if (Array.isArray(d.staffing.languages)) {
+            const s4 = new Set(d.staffing.languages);
+            document.querySelectorAll('input[name="cap_lang"]').forEach(cb => { cb.checked = s4.has(cb.value); });
+        }
+        if (d.staffing.notes != null) document.getElementById('cap-notes').value = d.staffing.notes;
+    }
+}
+</script>
+</body>
+</html>

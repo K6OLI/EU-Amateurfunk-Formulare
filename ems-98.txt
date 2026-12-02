@@ -1,0 +1,6 @@
+Form:ems-98.html,ems-98.html
+To:
+Subject:<var Subjectline>
+Readonly:True
+Msg:
+<var parseme>

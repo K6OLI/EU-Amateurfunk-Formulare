@@ -1,0 +1,6 @@
+Form:bbk-check-liste.html,bbk-check-liste.html
+To:
+Subject:<var Subjectline>
+Readonly:True
+Msg:
+<var parseme>

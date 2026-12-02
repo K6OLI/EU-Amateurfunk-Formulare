@@ -1,0 +1,6 @@
+Form:wettermeldung.html,wettermeldung.html
+To:
+Subject:<var Subjectline>
+Readonly:True
+Msg:
+<var parseme>
