@@ -1620,6 +1620,7 @@ function prepareWinlinkSubmission() {
     if (!utcManuallyEdited || !document.getElementById(UTC_FIELD)?.value) setUTC(now, false);
     if (!document.getElementById(LOCAL_DT_FIELD)?.value) setLocalDateTime(now, false);
     const radioDate = parseUtcInputToDate(document.getElementById(UTC_FIELD)?.value) || now;
+    updateEmailSubject();
     const subject = document.getElementById('email-subject')?.textContent.trim() || '';
     const json = JSON.stringify(buildFormPayload(radioDate, validated), null, 2);
     const fn = buildJsonFilename(radioDate);
