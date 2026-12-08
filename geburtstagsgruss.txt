@@ -1,0 +1,6 @@
+Form:geburtstagsgruss.html,geburtstagsgruss.html
+To:
+Subject:<var Subjectline>
+Readonly:True
+Msg:
+<var parseme>
